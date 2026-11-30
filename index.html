@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+
+        
+    <title>
+        Controle de Certificados Cotecna V6
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logoCabecalho">
+
+        <img
+            src="logo-cotecna.png"
+            alt="Cotecna">
+
+    </div>
+
+    <h1 data-traducao="controleCertificados">
+
+        Controle de Certificados
+
+    </h1>
+
+    <div class="idiomaContainer">
+
+        <select id="idiomaSistema">
+
+            <option value="pt" selected>
+                Português
+            </option>
+
+            <option value="en">
+                English
+            </option>
+
+            <option value="es">
+                Español
+            </option>
+
+        </select>
+
+    </div>
+
+</header>
+
+<nav class="sidebar">
+
+<button onclick="mostrar('dashboard')">
+
+    🏠
+
+    <span data-traducao="dashboard">
+        dashboard
+    </span>
+
+</button>
+
+    <button onclick="mostrar('adicionar')">
+
+    📄
+
+    <span data-traducao="adicionarCertificado">
+        Adicionar Certificado
+    </span>
+
+</button>
+
+   <button onclick="mostrar('substituirCertificado')">
+
+    🔄
+
+    <span data-traducao="substituirCertificado">
+        Substituir Certificado
+    </span>
+
+</button>
+
+    <button onclick="mostrar('consulta')">
+
+    🔍
+
+    <span data-traducao="consulta">
+        Consulta
+    </span>
+
+</button>
+
+<button onclick="mostrar('relatorios')">
+
+   📊
+
+    <span data-traducao="relatorios">
+        Relatórios
+    </span>
+
+</button>
+
+
+</div>
+
+</nav>
+
+<main class="content">
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page">
+
+    <h2 data-traducao="dashboard" class="tituloPagina">
+    dashboard
+</h2>
+
+    <div class="kpis">
+
+        <!-- EMITIDOS O/S -->
+        <div class="box miniCard">
+
+<h3 data-traducao="emitidos">
+    Emitidos
+</h3>
+<small data-traducao="os">
+    O/S
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalEmitidosOS">0</span>
+
+            </div>
+
+<p>
+    <span data-traducao="hoje">Hoje</span>:
+    <span id="emitidosHojeOS">0</span>
+</p>
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="emitidosOntemOS">0</span>
+</p>
+        </div>
+
+        <!-- EMITIDOS PÁGINAS -->
+        <div class="box miniCard">
+
+<h3 data-traducao="emitidos">
+    Emitidos
+</h3>
+
+<small data-traducao="paginas">
+    Páginas
+</small>
+
+            <div class="numeroPrincipal">
+
+                <span id="totalEmitidos">0</span>
+
+            </div>
+
+           <p>
+    <span data-traducao="hoje">Hoje</span>:
+    <span id="emitidosHoje">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="emitidosOntem">0</span>
+</p>
+
+        </div>
+
+        <!-- CANCELADOS O/S -->
+        <div class="box miniCard">
+
+<h3 data-traducao="cancelados">
+    Cancelados
+</h3>
+
+<small data-traducao="os">
+    O/S
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalCanceladosOS">0</span>
+
+            </div>
+
+           <p>
+    <span data-traducao="hoje">Hoje</span>:
+    <span id="canceladosHojeOS">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="canceladosOntemOS">0</span>
+</p>
+
+        </div>
+
+        <!-- CANCELADOS PÁGINAS -->
+        <div class="box miniCard">
+
+<h3 data-traducao="cancelados">
+    Cancelados
+</h3>
+
+<small data-traducao="paginas">
+    Páginas
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalCancelados">0</span>
+
+            </div>
+
+             <span data-traducao="hoje">Hoje</span>:
+    <span id="canceladosHoje">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="canceladosOntem">0</span>
+</p>
+
+        </div>
+
+        <!-- REEMITIDOS O/S -->
+        <div class="box miniCard">
+
+            <h3 data-traducao="Reemitidos">
+    Reemitidos
+</h3>
+
+<small data-traducao="os">
+    O/S
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalReemitidosOS">0</span>
+
+            </div>
+
+           <p>
+    <span data-traducao="hoje">Hoje</span>:
+    <span id="reemitidosHojeOS">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="reemitidosOntemOS">0</span>
+</p>
+
+        </div>
+
+        <!-- REEMITIDOS PÁGINAS -->
+        <div class="box miniCard">
+
+            <h3 data-traducao="Reemitidos">
+    Reemitidos
+</h3>
+
+<small data-traducao="paginas">
+    Páginas
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalReemitidos">0</span>
+
+            </div>
+
+             <span data-traducao="hoje">Hoje</span>:
+    <span id="reemitidosHoje">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="reemitidosOntem">0</span>
+</p>
+
+        </div>
+
+        <!-- ELETRÔNICOS O/S -->
+        <div class="box miniCard">
+
+<h3 data-traducao="eletronicos">
+    Eletrônicos
+</h3>
+
+
+<small data-traducao="os">
+    O/S
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalEletronicosOS">0</span>
+
+            </div>
+
+         <p>
+    <span data-traducao="hoje">Hoje</span>:
+    <span id="eletronicosHojeOS">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="eletronicosOntemOS">0</span>
+</p>
+
+        </div>
+
+        <!-- ELETRÔNICOS PÁGINAS -->
+        <div class="box miniCard">
+
+<h3 data-traducao="eletronicos">
+    Eletrônicos
+</h3>
+
+<small data-traducao="paginas">
+    Páginas
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalEletronicos">0</span>
+
+            </div>
+
+             <span data-traducao="hoje">Hoje</span>:
+    <span id="eletronicosHoje">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="eletronicosOntem">0</span>
+</p>
+
+        </div>
+
+        <!-- FÍSICOS O/S -->
+        <div class="box miniCard">
+
+<h3 data-traducao="fisicos">
+    Físicos
+</h3>
+
+<small data-traducao="os">
+    O/S
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalFisicosOS">0</span>
+
+            </div>
+
+            <p>
+    <span data-traducao="hoje">Hoje</span>:
+    <span id="fisicosHojeOS">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="fisicosOntemOS">0</span>
+</p>
+
+        </div>
+
+        <!-- FÍSICOS PÁGINAS -->
+        <div class="box miniCard">
+
+<h3 data-traducao="fisicos">
+    Físicos
+</h3>
+
+<small data-traducao="paginas">
+    Páginas
+</small>
+            <div class="numeroPrincipal">
+
+                <span id="totalFisicos">0</span>
+
+            </div>
+
+           <span data-traducao="hoje">Hoje</span>:
+    <span id="fisicosHoje">0</span>
+</p>
+
+<p>
+    <span data-traducao="ontem">Ontem</span>:
+    <span id="fisicosOntem">0</span>
+</p>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+<h2 data-traducao="emissaoSemanal">
+    Emissões Semanais
+</h2>
+        <div id="rankingSemanal"></div>
+
+    </div>
+
+</section>
+
+<!-- ADICIONAR CERTIFICADO -->
+
+<section id="adicionar" class="page">
+
+    <div class="card">
+
+        <h2 data-traducao="adicionarCertificado">
+    Adicionar Certificado
+</h2>
+
+<label data-traducao="responsavelRegistro">
+    Responsável pelo Registro
+</label>
+
+        <div class="comboBusca">
+
+            <select id="responsavel">
+
+                <option>Selecione...</option>
+
+                <option>Agatha Christine</option>
+                <option>Andressa Cantarelli</option>
+                <option>Andriele Nascimento</option>
+                <option>Caroline Pereira</option>
+                <option>Caroliny Couto</option>
+                <option >Gabriel Carvalho</option>
+                <option>Isabela Mantovani</option>
+                <option>Jaqueline Santos</option>
+                <option>Larissa Giugliodori</option>
+                <option>Leticia Lima</option>
+                <option>Marcelly Spinassi</option>
+                <option>Mariana Abranches</option>
+                <option>Paola Menna</option>
+                <option>Regina Rohsler</option>
+                <option>Sabrynna Oliveira</option>
+                <option>Thaiany Gomes</option>
+
+            </select>
+
+        </div>
+
+        <label data-traducao="cliente">
+    Cliente
+</label>
+
+        <div class="comboBusca">
+
+            <select id="cliente">
+
+                <option>Selecione...</option>
+<option>Adama</option>
+<option>ADM</option>
+<option>Agrária</option>
+<option>Agribrasil</option>
+<option>Agrícola Alvorada</option>
+<option>Agrinvest</option>
+<option>Agrex</option>
+<option>Agrocorp</option>
+<option>Agrodanieli</option>
+<option>Agroguina</option>
+<option>Agrolexica</option>
+<option>Agropalma</option>
+<option>Al-Ghurair</option>
+<option>Allied</option>
+<option>Al-Magd</option>
+<option>Alphamar</option>
+<option>Alvean</option>
+<option>ALZ</option>
+<option>Amaggi</option>
+<option>Amaggi + ALZ</option>
+<option>Amaggi Europa</option>
+<option>Ameropa</option>
+<option>Amp-Agro</option>
+<option>AMRG</option>
+<option>Amspec</option>
+<option>Analmo</option>
+<option>Âncora</option>
+<option>Araguaia</option>
+<option>Agrária</option>
+<option>Asr Group</option>
+<option>Aston Group</option>
+<option>Atlas Global Agro</option>
+<option>Avere</option>
+<option>Aves</option>
+
+<option>Baldo</option>
+<option>Barley</option>
+<option>Base S.P.A</option>
+<option>Be8</option>
+<option>Belagricola</option>
+<option>Belém Bioenergia</option>
+<option>Bertuol</option>
+<option>Bestwin</option>
+<option>Bianchini</option>
+<option>Bimco</option>
+<option>Biond</option>
+<option>Biopalma</option>
+<option>Biosev</option>
+<option>Blue Deebaj</option>
+<option>Bocchi</option>
+<option>Bom Jesus</option>
+<option>Braincorp</option>
+<option>BTG</option>
+<option>Bunge</option>
+<option>Bunge (Origeo)</option>
+<option>Bunge Guatemala</option>
+<option>Bunge Iberica</option>
+<option>Bunge x Bunge Singapore</option>
+<option>Bussadori</option>
+
+<option>C Vale</option>
+<option>Cam Negoce</option>
+<option>Campo Rico</option>
+<option>Caramuru</option>
+<option>Cargill</option>
+<option>Cargill Agency</option>
+<option>Cargill Bulgaria</option>
+<option>Cargill Paraguay</option>
+<option>Cargo Control</option>
+<option>Cargonave</option>
+<option>Cargonave x Soybrasil</option>
+<option>Casillo</option>
+<option>Cavalca</option>
+<option>CCIC</option>
+<option>Cefetra</option>
+<option>Celena</option>
+<option>Cemile</option>
+<option>Centro Sul</option>
+<option>Céu Azul</option>
+<option>CHS</option>
+<option>CIS</option>
+<option>CJ</option>
+<option>CJ Selecta</option>
+<option>CM Biomass</option>
+<option>CND</option>
+<option>Coagru</option>
+<option>Coamo</option>
+<option>Cocamar</option>
+<option>Cofco</option>
+<option>Cofco Netherlands</option>
+<option>Cofco Uruguai</option>
+<option>Comigo</option>
+<option>Copagri</option>
+<option>Copasul</option>
+<option>Copersucar</option>
+<option>Cotecna AR x Cargill AR</option>
+<option>Cotecna China</option>
+<option>Cotecna China x Allied</option>
+<option>Cotecna China x Bestwin</option>
+<option>Cotecna China x Century Commodities</option>
+<option>Cotecna China x Cofco China</option>
+<option>Cotecna China x Hang Tung</option>
+<option>Cotecna China x Merrycorn</option>
+<option>Cotecna China x Midgulf</option>
+<option>Cotecna China x Sanwei Group</option>
+<option>Cotecna China x Scents</option>
+<option>Cotecna China x Topway</option>
+<option>Cotecna China x WZ Group</option>
+<option>Cotecna China x Yunnan Yingfu</option>
+<option>Cotecna Dubai x Aditya Birla</option>
+<option>Cotecna Egito x Cofco</option>
+<option>Cotecna Irã</option>
+<option>Cotecna Turquia x Ipek</option>
+<option>Cotriguaçu</option>
+<option>Cotrijuc</option>
+<option>CP Indonesia</option>
+<option>Cras</option>
+<option>CTA</option>
+<option>Cutrale</option>
+<option>Czarnikow</option>
+
+<option>Diversos</option>
+
+<option>ED&F Man</option>
+<option>Enbel</option>
+<option>Enerfo</option>
+<option>Engelhart</option>
+<option>Essen Agro Turkey</option>
+<option>ETG</option>
+<option>Etihad</option>
+
+<option>Fazendão</option>
+<option>Fenaagro</option>
+<option>Fertimport</option>
+<option>Fertitex</option>
+<option>FH Agro</option>
+<option>Fiagril</option>
+<option>Friendship</option>
+<option>FS Agro</option>
+
+<option>Gard UK</option>
+<option>Garsan</option>
+<option>Gavilon</option>
+<option>Gees</option>
+<option>Glencore Biofuels</option>
+<option>Gnova</option>
+<option>Golden Agri</option>
+<option>Graneles</option>
+<option>Grano</option>
+<option>Gransol</option>
+<option>Grand Mills</option>
+<option>Group Depre</option>
+<option>Grupo JB</option>
+
+<option>Harvest Group</option>
+<option>HolAgri</option>
+<option>Holbud</option>
+<option>Hopefull</option>
+
+<option>Imcopa</option>
+<option>Indagro</option>
+<option>Indiana</option>
+<option>Ingá</option>
+<option>Inpasa</option>
+<option>Integrada</option>
+<option>Interum</option>
+<option>Ipek</option>
+<option>IPT Suisse</option>
+
+<option>Jaguamar Agency</option>
+<option>Jiusan</option>
+<option>JRB</option>
+<option>Juparanã</option>
+
+<option>Koch</option>
+
+<option>Lar</option>
+<option>LBH</option>
+<option>LDC</option>
+<option>LDC Uruguay</option>
+<option>Leon</option>
+<option>Lucky Grace</option>
+<option>Lydia Mar</option>
+
+<option>M Brasil</option>
+<option>M. Dias</option>
+<option>Manty</option>
+<option>Marcon</option>
+<option>Marubeni</option>
+<option>MerryCorn</option>
+<option>Midgulf</option>
+<option>MMSG</option>
+<option>Moinho Iguaçu</option>
+
+<option>N/A</option>
+<option>Norvic Shipping</option>
+<option>Nosso Porto</option>
+<option>Nova Agri</option>
+<option>Nutrade</option>
+<option>Nutri 100</option>
+<option>Nutrien</option>
+<option>Nutrimilho</option>
+
+<option>Olam</option>
+<option>Olam Dubai</option>
+<option>Oldendorff</option>
+<option>Orlandia</option>
+<option>Ouro Safra</option>
+
+<option>Pacific IE</option>
+<option>Pan Ocean</option>
+<option>Parrish</option>
+<option>Power Trading</option>
+<option>Prado Agency</option>
+<option>ProPorto</option>
+<option>Puro Grão</option>
+
+<option>Raízen</option>
+<option>Raizen Suisse</option>
+<option>Rax</option>
+<option>Rax x Genova</option>
+<option>Redpath</option>
+<option>Risa</option>
+<option>Rivelin</option>
+<option>Rochamar</option>
+<option>Royal Agro</option>
+<option>RR Cargo</option>
+<option>RT Grãos</option>
+
+<option>Sadara</option>
+<option>Seaboard</option>
+<option>Seagreen</option>
+<option>Seanet</option>
+<option>Serra Morena</option>
+<option>Serra Verde</option>
+<option>Sierentz</option>
+<option>Sipal</option>
+<option>SNA</option>
+<option>Sodrugestvo</option>
+<option>Souffletmalt</option>
+<option>Soybrasil</option>
+<option>Soyven</option>
+<option>Steinweg</option>
+<option>Sucden</option>
+<option>Sulmare</option>
+<option>Syngenta</option>
+
+<option>Tanac</option>
+<option>Tereos</option>
+<option>Terra Nova</option>
+<option>Terra Roxa Cereais</option>
+<option>TGO</option>
+<option>The Anderson</option>
+<option>Tibagi</option>
+<option>Timbro</option>
+<option>Tiryaki</option>
+<option>Três Tentos</option>
+<option>TSEB</option>
+
+<option>Usina Moreno</option>
+
+<option>Vait</option>
+<option>Vanzin</option>
+<option>Varios</option>
+<option>Varo Energy</option>
+<option>Vilela</option>
+<option>Viterra</option>
+
+<option>Waypoint</option>
+<option>Wilmar</option>
+<option>Wilson Sons</option>
+
+<option>Yara</option>
+<option>YUC</option>
+<option>Yunnan Yingfu</option>
+
+<option>Zen Noh</option>
+
+            </select>
+
+        </div>
+
+<label data-traducao="localEmissao">
+    Local de Emissão do Certificado / Digital
+</label>
+
+        <select
+            id="emissaoEm"
+            onchange="atualizarTipoPorEmissao(); verificarOutroLocal();">
+
+            <option value="">Selecione...</option>
+
+            <option>China</option>
+            <option>E-Certificate</option>
+            <option>Geneve</option>
+            <option>Itaqui</option>
+            <option>Iran</option>
+            <option>Netherlands</option>
+            <option>Outros</option>
+            <option>Paranaguá</option>
+            <option>Rio Grande</option>
+            <option>Santos</option>
+            <option>São Paulo</option>
+            <option>Singapura</option>
+            <option>Turquia</option>
+
+        </select>
+
+        <div
+            id="campoOutroLocal"
+            style="display:none; margin-top:10px;">
+
+            <label> 
+                Informe o Local de Emissão
+            </label>
+
+            <input
+                type="text"
+                id="outroLocalEmissao"
+                placeholder="Digite o local">
+
+        </div>
+
+<label data-traducao="Arquivo PDF">
+    Arquivo PDF
+</label>
+
+       <input
+    type="file"
+    id="arquivoPDF"
+    accept=".pdf"
+    multiple
+    onchange="lerCertificado()">
+
+     <button
+    class="principal"
+    onclick="lerCertificado()"
+    data-traducao="lerCertificado">
+
+    📄 Ler Certificado
+
+</button>
+
+</div>
+
+        <hr>
+
+<h3 data-traducao="dadosIdentificados">
+    Dados Identificados
+</h3>
+        <div class="dadosGrid">
+
+            <div class="infoCard">
+
+    <label data-traducao="tipo">
+        Tipo
+    </label>
+
+    <select
+        id="tipoCertificado"
+        disabled>
+
+        <option
+            value="Eletrônico"
+            data-traducao="eletronico">
+
+            Eletrônico
+
+        </option>
+
+        <option
+            value="Físico"
+            data-traducao="fisico">
+
+            Físico
+
+        </option>
+
+    </select>
+
+</div>
+            <div class="infoCard">
+
+    <label data-traducao="ordemServico">
+        O/S
+    </label>
+
+    <input
+        type="text"
+        id="os"
+        data-placeholder="ordemServico"
+        placeholder="Ordem de Serviço"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="nomeNavio">
+        Nome do Navio
+    </label>
+
+    <input
+        type="text"
+        id="navio"
+        data-placeholder="nomeNavio"
+        placeholder="Nome do Navio"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="blMates">
+        Bill of Lading / Mate's Receipt
+    </label>
+
+    <input
+        type="text"
+        id="bl"
+        data-placeholder="blMates"
+        placeholder="Bill of Lading / Mate's Receipt"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="dataEmissao">
+        Data de Emissão
+    </label>
+
+    <input
+        type="text"
+        id="dataEmissao"
+        data-placeholder="dataEmissaoIdentificada"
+        placeholder="Data identificada no certificado"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="quantidade">
+        Quantidade
+    </label>
+
+    <input
+        type="number"
+        id="quantidadeOCR"
+        data-placeholder="quantidadeIdentificada"
+        placeholder="Quantidade Identificada"
+        readonly>
+
+</div>
+
+        </div>
+
+<h3 data-traducao="certificadosIdentificados">
+    Certificados Identificados
+</h3>
+
+   <div id="listaCertificados">
+
+    <div class="certificadoLinha">
+
+        <input
+            type="text"
+            class="numeroCertificado"
+            data-placeholder="numeroCertificado"
+            placeholder="Número do Certificado"
+            readonly>
+
+        <input
+            type="text"
+            class="tipoCertificadoLinha"
+            data-placeholder="tituloCertificado"
+            placeholder="Título do Certificado"
+            readonly>
+
+        <input
+            type="number"
+            class="quantidadeCertificado"
+            data-placeholder="quantidade"
+            placeholder="Quantidade"
+            readonly>
+
+        <input
+            type="number"
+            class="paginasCertificado"
+            data-placeholder="paginas"
+            placeholder="Páginas"
+            readonly>
+
+        <input
+            type="text"
+            class="blCertificado"
+            data-placeholder="blMates"
+            placeholder="BL / Mate's"
+            readonly>
+
+    </div>
+
+</div>
+
+        <br>
+
+        <button
+    class="principal"
+    onclick="salvarCertificado()"
+    data-traducao="salvarCertificados">
+
+    💾 Salvar Certificados
+
+</button>
+    </div>
+
+</section>
+
+<!-- MODAL LEITURA -->
+
+<div
+    id="modalLeituraCertificados"
+    class="modal"
+    style="display:none;">
+
+    <div class="modalConteudo modalValidacao">
+
+        <h3>
+
+            VALIDANDO CERTIFICADOS
+
+        </h3>
+
+        <div class="checkAnimado">
+
+            ✓
+
+        </div>
+
+        <div class="itensValidacao">
+
+            <div class="linhaValidacao">
+                Certificate
+                <span class="checkEscrevendo">✓</span>
+            </div>
+
+            <div class="linhaValidacao">
+                Weight Certificate
+                <span class="checkEscrevendo delay1">✓</span>
+            </div>
+
+            <div class="linhaValidacao">
+                Quality Certificate
+                <span class="checkEscrevendo delay2">✓</span>
+            </div>
+
+            <div class="linhaValidacao">
+                Holds Cleanliness
+                <span class="checkEscrevendo delay3">✓</span>
+            </div>
+
+        </div>
+
+        <div class="tituloConfirmando">
+
+            Confirmando:
+
+        </div>
+
+        <div class="confirmacoes">
+
+            <div>✓ Certificados</div>
+
+            <div>✓ Navio</div>
+
+            <div>✓ BL / Mate's Receipt</div>
+
+            <div>✓ Quantidade</div>
+
+            <div>✓ Data de Emissão</div>
+
+        </div>
+
+        <div class="rodapeLeitura">
+
+    <div class="digitando">
+
+        Aguarde alguns instantes...
+
+    </div>
+
+    <div class="animacaoLeitura">
+
+        <div class="folhaLeitura">
+
+            <div class="linhaFolha"></div>
+            <div class="linhaFolha"></div>
+            <div class="linhaFolha"></div>
+            <div class="linhaFolha"></div>
+
+        </div>
+
+        <div class="canetaLeitura">
+
+            ✏️
+
+        </div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+<!-- SUBSTITUIR CERTIFICADO -->
+
+<section
+    id="substituirCertificado"
+    class="page">
+
+    <h2
+    class="tituloPagina"
+    data-traducao="substituirCertificado">
+
+    Substituir Certificado
+
+</h2>
+
+    <div class="card">
+
+<label data-traducao="ordemServico">
+    Ordem de Serviço
+</label>
+
+        <input
+    type="text"
+    id="osSubstituicao"
+    data-placeholder="digiteOS"
+    placeholder="Digite a Ordem de Serviço"
+    onkeydown="if(event.key==='Enter') buscarSubstituicao()">
+
+<label data-traducao="numeroCertificado">
+    Número do Certificado
+</label>
+        <input
+    type="text"
+    id="certificadoSubstituicao"
+    data-placeholder="digiteCertificado"
+    placeholder="Digite o Número do Certificado"
+    onkeydown="if(event.key==='Enter') buscarSubstituicao()">
+
+        <button
+    class="principal"
+    onclick="buscarSubstituicao()"
+    data-traducao="buscar">
+
+    Buscar
+
+</button>
+
+        <div
+        id="resultadoSubstituicao"
+        style="display:none;">
+
+        <!-- COMPARAÇÃO -->
+
+        <div
+            id="comparacaoSubstituicao"
+            style="display:none;">
+
+            <div class="comparacaoGrid">
+
+                <div class="cardComparacao">
+
+                    <h3>
+                        Certificado Atual
+                    </h3>
+
+                    <div id="certificadoAtualComparacao">
+                    </div>
+
+                </div>
+
+                <div class="cardComparacao">
+
+                    <h3>
+                        Certificado Novo
+                    </h3>
+
+                    <div id="certificadoNovoComparacao">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="acoesComparacao">
+
+         <button
+    class="principal"
+    onclick="confirmarSubstituicao()">
+
+    ✅
+
+    <span
+        data-traducao="confirmarSubstituicao">
+
+        Confirmar Reemissão
+
+    </span>
+
+</button>
+
+            </div>
+
+        </div>
+
+        <!-- OPERAÇÃO LOCALIZADA -->
+
+        <div class="card">
+
+           <h3 data-traducao="operacaoLocalizada">
+    Operação Localizada
+</h3>
+
+            <div
+                id="dadosOperacaoSubstituicao">
+            </div>
+
+            <div class="divisorSuave"></div>
+
+        <h3 data-traducao="certificadosDisponiveis">
+    Certificados Disponíveis
+</h3>
+            <div class="dadosGrid">
+
+                <div class="infoCard">
+
+                    <label data-traducao="tipoCertificado">
+    Tipo do Certificado
+</label>
+
+                    <select
+    id="filtroTipoSubstituicao"
+    onchange="aplicarFiltrosSubstituicao()">
+
+                        <option
+    value=""
+    data-traducao="todos">
+
+    Todos
+
+</option>
+
+                    </select>
+
+                </div>
+
+                <div class="infoCard">
+
+                    <label>BL / Mate's</label>
+
+                    <select
+    id="filtroBLSubstituicao"
+    onchange="aplicarFiltrosSubstituicao()">
+
+                        <option value="">
+                            Todos
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="barraSelecao">
+
+    <div class="ladoEsquerdo">
+
+        
+        <label class="selecionarTodosLabel">
+
+            <input
+                type="checkbox"
+                onchange="selecionarTodos(this)">
+
+<span data-traducao="selecionarTodos">
+    Selecionar Todos
+</span>
+        </label>
+
+
+<div id="contadorSelecionados">
+
+    <span data-traducao="selecionados">
+        Selecionados
+    </span>
+
+    : 0
+
+</div>
+        </div>
+
+        <br>
+
+<button
+    id="btnPrepararSubstituicao"
+    class="principal"
+    onclick="substituirCertificado()"
+    style="display:none;">
+
+    ♻
+
+    <span data-traducao="prepararSubstituicao">
+        Preparar Substituição
+    </span>
+
+</button>
+
+<!-- MODAL REEMISSÃO -->
+
+<div
+    id="modalMotivoSubstituicao"
+    class="modal"
+    style="display:none;">
+
+    <div class="modalConteudo">
+
+      <h3 data-traducao="motivoReemissao">
+    Motivo da Reemissão
+</h3>
+
+<select id="motivoSubstituicao">
+<option
+    value="clientePediu"
+    data-traducao="clientePediu">
+
+    Cliente pediu
+
+</option>
+
+<option
+    value="erroExecucao"
+    data-traducao="erroExecucao">
+
+    Erro de execução
+
+</option>
+
+<option
+    value="problemaImpressao"
+    data-traducao="problemaImpressao">
+
+    Problema na impressão
+
+</option>
+
+<option
+    value="clienteOutroPais"
+    data-traducao="clienteOutroPais">
+
+    Cliente Solicitou emissão em outro país
+
+</option>
+
+</select>
+
+        <br><br>
+
+        <button
+            class="principal"
+            onclick="confirmarMotivoSubstituicao()">
+
+            Confirmar
+
+        </button>
+
+    </div>
+
+<input
+    type="file"
+    id="arquivoSubstituicao"
+    accept=".pdf"
+    onchange="lerPDFSubstituicao(event)"
+    style="display:none;">
+
+    </div>
+
+    <div class="ladoDireito">
+
+     <button
+    class="principal"
+    onclick="aplicarFiltrosSubstituicao()">
+
+    <span data-traducao="aplicar">
+        Aplicar
+    </span>
+
+</button>
+
+        <button
+            class="principal"
+            onclick="limparSelecao()">
+
+<span data-traducao="limparSelecao">
+    Limpar Seleção
+</span>
+        </button>
+
+    </div>
+
+</div>
+
+            <br>
+
+            <div id="certificadosAtivos"></div>
+
+            <br>
+
+        </div>
+
+        <div
+            class="card"
+            id="blocoNovoPDF"
+            style="display:none;">
+
+<h3 data-traducao="novoCertificado">
+    Novo Certificado
+</h3>
+            <label data-traducao="arquivoPDF">
+    Arquivo PDF
+</label>
+
+            <input
+                type="file"
+                id="arquivoPDFSubstituicao"
+                accept=".pdf">
+
+            <p style="margin-top:10px;">
+
+                Selecione o novo certificado em PDF para leitura automática.
+
+            </p>
+
+            <button
+                class="principal"
+                onclick="lerCertificadoSubstituicao()">
+
+               📄
+
+<span data-traducao="lerCertificado">
+    Ler Certificado
+</span>
+
+            </button>
+
+        </div>
+
+        <div
+            id="resultadoOCRSubstituicao"
+            style="display:none;">
+
+            <div class="card">
+
+<h3 data-traducao="dadosIdentificados">
+    Dados Identificados
+</h3>
+                <div class="dadosGrid">
+
+                    <div class="infoCard">
+
+<label data-traducao="tipo">
+    Tipo
+</label>
+                        <select
+                            id="tipoSubstituicao"
+                            disabled>
+
+                          <option
+    value="eletronico"
+    data-traducao="eletronicos">
+
+    Eletrônico
+
+</option>
+
+                           <option
+    value="fisico"
+    data-traducao="fisicos">
+
+    Físico
+
+</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="infoCard">
+
+    <label data-traducao="os">
+        O/S
+    </label>
+
+    <input
+        type="text"
+        id="osOCRSubstituicao"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="nomeNavio">
+        Nome do Navio
+    </label>
+
+    <input
+        type="text"
+        id="navioOCRSubstituicao"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="blMates">
+        Bill of Lading / Mate's
+    </label>
+
+    <input
+        type="text"
+        id="blOCRSubstituicao"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="dataEmissao">
+        Data de Emissão
+    </label>
+
+    <input
+        type="text"
+        id="dataOCRSubstituicao"
+        readonly>
+
+</div>
+
+<div class="infoCard">
+
+    <label data-traducao="quantidade">
+        Quantidade
+    </label>
+
+    <input
+        type="number"
+        id="quantidadeOCRSubstituicao"
+        readonly>
+
+</div>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+<h3 data-traducao="certificadoIdentificado">
+    Certificado Identificado
+</h3>
+        <input
+    type="text"
+    id="numeroNovoCertificado"
+    data-placeholder="numeroCertificado"
+    placeholder="Número do Certificado"
+    readonly>
+
+<br><br>
+
+<input
+    type="text"
+    id="tipoNovoCertificado"
+    data-placeholder="tipoCertificado"
+    placeholder="Tipo do Certificado"
+    readonly>
+
+<br><br>
+
+<input
+    type="number"
+    id="paginasNovoCertificado"
+    data-placeholder="paginas"
+    placeholder="Quantidade de Páginas"
+    readonly>
+
+<br><br>
+
+<button
+    class="principal"
+    onclick="confirmarSubstituicao()">
+
+    ♻
+
+    <span data-traducao="confirmarSubstituicao">
+        Confirmar Substituição
+    </span>
+
+</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONSULTA -->
+
+<section id="consulta" class="page">
+
+    <div class="card">
+
+        <h2 data-traducao="consulta">
+            Consulta
+        </h2>
+
+        <label data-traducao="tipoPesquisa">
+            Tipo de Pesquisa
+        </label>
+
+        <select id="tipoPesquisa">
+
+            <option
+                value="Todos"
+                data-traducao="todos">
+                Todos
+            </option>
+
+            <option
+                value="Navio"
+                data-traducao="navio">
+                Navio
+            </option>
+
+            <option
+                value="Ordem de Serviço"
+                data-traducao="ordemServico">
+                Ordem de Serviço
+            </option>
+
+            <option
+                value="Papel de Segurança"
+                data-traducao="papelSeguranca">
+                Papel de Segurança
+            </option>
+
+            <option
+                value="Certificado Eletrônico"
+                data-traducao="certificadoEletronico">
+                Certificado Eletrônico
+            </option>
+
+        </select>
+
+        <div class="linhaPesquisa">
+
+            <input
+                id="campoPesquisa"
+                type="text"
+                data-placeholder="digitePesquisa"
+                placeholder="Digite a informação para pesquisa"
+                onkeydown="if(event.key==='Enter') pesquisarOperacao()">
+
+            <button
+                class="botaoPesquisa"
+                onclick="pesquisarOperacao()">
+
+                🔍
+
+            </button>
+
+            <button
+                class="botaoPesquisa"
+                onclick="limparPesquisa()">
+
+                🧹
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3
+            id="tituloResultados"
+            data-traducao="resultadosPesquisa"
+            style="display:none;">
+
+            Resultados da Pesquisa
+
+        </h3>
+
+        <div
+            id="mensagemConsulta"
+            class="mensagemConsulta">
+
+            📌
+
+            <span data-traducao="adicionadosRecentemente">
+                Últimos Certificados Adicionados
+            </span>
+
+        </div>
+
+        <div id="listaOperacoes">
+
+        </div>
+
+    </div>
+
+    <!-- MODAL CANCELAMENTO -->
+
+<div
+    id="modalMotivo"
+    class="modal"
+    style="display:none;">
+
+    <div class="modalConteudo">
+
+        <h3>
+            Motivo do Cancelamento
+        </h3>
+
+        <select id="motivoSelecionado">
+
+        </select>
+
+        <br><br>
+
+        <button
+            class="principal"
+            onclick="confirmarMotivoCancelamento()">
+
+            Confirmar
+
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- RELATÓRIOS -->
+
+<section id="relatorios" class="page">
+
+    <h2
+    class="tituloPagina"
+    data-traducao="relatorios">
+
+    Relatórios
+
+</h2>
+
+<div class="card">
+
+    <h3 data-traducao="filtros">
+        Filtros
+    </h3>
+
+    <div class="dadosGrid">
+
+        <div class="infoCard">
+
+            <label data-traducao="dataInicial">
+                Data Inicial
+            </label>
+
+            <input
+                type="date"
+                id="dataInicialRelatorio">
+
+        </div>
+
+        <div class="infoCard">
+
+            <label data-traducao="dataFinal">
+                Data Final
+            </label>
+
+            <input
+                type="date"
+                id="dataFinalRelatorio">
+
+        </div>
+
+        <div class="infoCard">
+
+            <label data-traducao="cliente">
+                Cliente
+            </label>
+
+            <select
+                id="clienteRelatorio">
+
+                <option
+                    data-traducao="todos">
+
+                    Todos
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="infoCard">
+
+            <label data-traducao="responsavel">
+                Responsável
+            </label>
+
+            <select
+                id="responsavelRelatorio">
+
+                <option
+                    data-traducao="todos">
+
+                    Todos
+
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="infoCard">
+
+            <label data-traducao="modalidade">
+                Modalidade
+            </label>
+
+            <select
+                id="modalidadeRelatorio">
+
+                <option
+                    data-traducao="todos">
+
+                    Todos
+
+                </option>
+
+                <option
+                    data-traducao="eletronicos">
+
+                    Eletrônico
+
+                </option>
+
+                <option
+                    data-traducao="fisicos">
+
+                    Físico
+
+                </option>
+
+            </select>
+
+            </div>
+
+        </div>
+<button
+    class="principal"
+    onclick="gerarRelatorios()">
+
+    <span data-traducao="aplicar">
+        Aplicar
+    </span>
+
+</button>
+
+<button
+    class="principal"
+    onclick="limparFiltros()">
+
+    <span data-traducao="limpar">
+        Limpar
+    </span>
+
+</button>
+
+</div>
+
+   <div class="card">
+
+    <h3 data-traducao="resumoExecucao">
+        Resumo Executivo
+    </h3>
+
+    <div class="kpis">
+
+        <div class="box">
+
+            <h3 data-traducao="emitidos">
+                Emitidos
+            </h3>
+
+            <h1 id="relEmitidos">
+                0
+            </h1>
+
+        </div>
+
+        <div class="box">
+
+            <h3 data-traducao="cancelados">
+                Cancelados
+            </h3>
+
+            <h1 id="relCancelados">
+                0
+            </h1>
+
+        </div>
+
+        <div class="box">
+
+            <h3 data-traducao="reemitidos">
+                Reemitidos
+            </h3>
+
+            <h1 id="relReemitidos">
+                0
+            </h1>
+
+        </div>
+
+        <div class="box">
+
+            <h3 data-traducao="eletronicos">
+                Eletrônicos
+            </h3>
+
+            <h1 id="relEletronicos">
+                0
+            </h1>
+
+        </div>
+
+        <div class="box">
+
+            <h3 data-traducao="fisicos">
+                Físicos
+            </h3>
+
+            <h1 id="relFisicos">
+                0
+            </h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="producaoExecucao">
+        Produção Operacional
+    </h3>
+
+    <div id="graficoProducao">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="producaoPaginas">
+        Produção por Páginas
+    </h3>
+
+    <div id="graficoPaginas">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="eletronicosFisicos">
+        Eletrônicos x Físicos
+    </h3>
+
+    <div id="graficoModalidade">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="equipe">
+        Equipe
+    </h3>
+
+    <h4 data-traducao="quemMaisEmitiuOS">
+        Quem Mais Emitiu (O/S)
+    </h4>
+
+    <div id="graficoQuemMaisEmitiuOS"></div>
+
+    <br><br>
+
+    <h4 data-traducao="quemMaisEmitiuPaginas">
+        Quem Mais Emitiu (Páginas)
+    </h4>
+
+    <div id="graficoQuemMaisEmitiuPaginas"></div>
+
+    <br><br>
+
+    <h4 data-traducao="quemMaisCancelou">
+        Quem Mais Cancelou (Páginas)
+    </h4>
+
+    <div id="graficoQuemMaisCancelou"></div>
+
+    <br><br>
+
+    <h4 data-traducao="quemMaisReemitiu">
+        Quem Mais Reemitiu (Páginas)
+    </h4>
+
+    <div id="graficoQuemMaisReemitiu"></div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="cancelamentosMotivo">
+        Cancelamentos por Motivo
+    </h3>
+
+    <div id="graficoMotivosCancelamento">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="reemissoesMotivo">
+        Reemissões por Motivo
+    </h3>
+
+    <div id="graficoMotivosReemissao">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="topClientes">
+        Top 15 Clientes
+    </h3>
+
+    <div id="graficoTopClientes">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="topClientesPaginas">
+        Top 15 Clientes por Páginas
+    </h3>
+
+    <div id="graficoTopClientesPaginas">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="variacaoCliente">
+        Variação por Cliente
+    </h3>
+
+    <div id="graficoVariacaoCliente">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="variacaoResponsavel">
+        Variação por Responsável
+    </h3>
+
+    <div id="graficoVariacaoResponsavel">
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="qualidadeOperacional">
+        Qualidade Operacional
+    </h3>
+
+    <div class="kpis">
+
+        <div class="box">
+
+            <h3 data-traducao="taxaCancelamento">
+                Taxa Cancelamento
+            </h3>
+
+            <h1 id="taxaCancelamento">
+                0%
+            </h1>
+
+        </div>
+
+        <div class="box">
+
+            <h3 data-traducao="taxaReemissao">
+                Taxa Reemissão
+            </h3>
+
+            <h1 id="taxaReemissao">
+                0%
+            </h1>
+
+        </div>
+
+        <div class="box">
+
+            <h3 data-traducao="indiceRetrabalho">
+                Índice Retrabalho
+            </h3>
+
+            <h1 id="indiceRetrabalho">
+                0%
+            </h1>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3 data-traducao="exportacao">
+        Exportação
+    </h3>
+
+    <button onclick="exportarExcel()">
+
+        📊
+
+        <span data-traducao="exportarExcel">
+            Exportar Excel
+        </span>
+
+    </button>
+
+    <button onclick="exportarPDF()">
+
+        📄
+
+        <span data-traducao="exportarPDF">
+            Exportar PDF
+        </span>
+
+    </button>
+
+</div>
+
+<!-- MODAL O/S EXISTENTE -->
+
+<div id="modalOSExistente" class="modal hidden">
+
+    <div class="modalConteudo">
+
+        <h3
+            class="tituloModalOS"
+            data-traducao="operacaoEncontrada">
+
+            Operação Encontrada
+
+        </h3>
+
+        <p class="textoModalOS">
+
+            <span data-traducao="operacaoPossuiCertificados">
+                Esta operação já possui certificados cadastrados.
+            </span>
+
+            <br><br>
+
+            <span data-traducao="desejaAdicionarCertificados">
+                Deseja adicionar novos certificados a esta mesma operação?
+            </span>
+
+        </p>
+
+        <div id="dadosOperacaoExistente"></div>
+
+        <div
+            id="painelAdicionarCertificado"
+            style="display:none;margin-top:20px;">
+
+            <label data-traducao="numeroCertificado">
+                Número do Certificado
+            </label>
+
+            <input
+                id="novoCertNumero"
+                type="text">
+
+            <label data-traducao="tipoCertificado">
+                Tipo do Certificado
+            </label>
+
+            <input
+                id="novoCertTipo"
+                type="text">
+
+            <label data-traducao="bl">
+                BL
+            </label>
+
+            <input
+                id="novoCertBL"
+                type="text">
+
+            <br><br>
+
+            <button
+                onclick="confirmarAdicionarCertificado()">
+
+                ➕
+
+                <span data-traducao="adicionar">
+                    Adicionar
+                </span>
+
+            </button>
+
+        </div>
+
+        <div
+            id="painelSubstituirCertificado"
+            style="display:none;margin-top:20px;">
+
+            <label data-traducao="selecioneCertificadoSubstituir">
+                Selecione o Certificado a Substituir
+            </label>
+
+            <select id="certificadoSelecionado">
+
+            </select>
+
+            <label data-traducao="novoNumeroCertificado">
+                Novo Número do Certificado
+            </label>
+
+            <input
+                id="novoNumeroSubstituto"
+                type="text">
+
+            <br><br>
+
+            <button
+                onclick="confirmarSubstituicao()">
+
+                ♻
+
+                <span data-traducao="confirmarSubstituicao">
+                    Confirmar Substituição
+                </span>
+
+            </button>
+
+        </div>
+
+        <div class="acoesModal">
+
+            <button
+                class="botaoAdicionar"
+                onclick="adicionarCertificadosExistente()">
+
+                ➕
+
+                <span data-traducao="adicionarCertificados">
+                    Adicionar Certificados
+                </span>
+
+            </button>
+
+            <button
+                class="botaoFechar"
+                onclick="fecharModalOS()">
+
+                <span data-traducao="fechar">
+                    Fechar
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<div id="modalAdicionarCertificado" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h3>Operação Encontrada</h3>
+
+        <p>
+            Esta operação já possui certificados cadastrados.
+        </p>
+
+        <button
+            onclick="adicionarNovoCertificado()">
+
+            Adicionar Certificado
+
+        </button>
+
+        <button
+            onclick="fecharModalAdicionarCertificado()">
+
+            OK
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+document.documentElement.style.visibility =
+    "hidden";
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
