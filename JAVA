@@ -1,0 +1,8717 @@
+11/* =====================================
+   V5.6 EXECUTIVA
+===================================== */
+
+/* -------------------------------------
+   NAVEGAÇÃO ENTRE PÁGINAS
+------------------------------------- */
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const SHAREPOINT_BASE_URL =
+"https://cotecnasa.sharepoint.com/sites/Country_Brazil_Agriculture";
+    
+    let modoAdicionarCertificado = false;
+
+    let certificadosAtuaisSubstituicao = [];
+
+    let certificadosNovosSubstituicao = [];
+
+    let idiomaAtual = "pt";
+
+    let pdfBase64Atual = "";
+let pdfNomeAtual = "";
+
+    const traducoes = {
+
+    pt: {
+
+        /* DASHBOARD */
+
+        emitidos: "Emitidos",
+        cancelados: "Cancelados",
+        reemitidos: "Reemitidos",
+        eletronicos: "Eletrônicos",
+        fisicos: "Físicos",
+        emissaoSemanal: "Emissão Semanal",
+        hoje: "Hoje",
+        ontem: "Ontem",
+
+        /* ADICIONAR CERTIFICADO */
+
+        adicionarCertificado: "Adicionar Certificado",
+        responsavelRegistro: "Responsável pelo Registro",
+        cliente: "Cliente",
+        localEmissao: "Local de Emissão do Certificado / Digital",
+        arquivoPDF: "Arquivo PDF",
+        escolherFicheiros: "Escolher Ficheiros",
+        nenhumFicheiro: "Nenhum ficheiro selecionado",
+        lerCertificado: "Ler Certificado",
+        dadosIdentificados: "Dados Identificados",
+        tipo: "Tipo",
+        fisico: "Físico",
+        digital: "Digital",
+        os: "O/S",
+        nomeNavio: "Nome do Navio",
+        blMates: "Bill of Lading / Mate's Receipt",
+        dataEmissao: "Data de Emissão",
+        quantidade: "Quantidade",
+        certificadosIdentificados: "Certificados Identificados",
+        numeroCertificado: "Número do Certificado",
+        tipoCertificado: "Tipo do Certificado",
+        paginas: "Páginas",
+        salvarCertificados: "Salvar Certificados",
+        dataEmissaoIdentificada:
+    "Data identificada no certificado",
+quantidadeIdentificada:
+"Quantidade Identificada",
+numeroCertificado:
+"Número do Certificado",
+tituloCertificado:
+"Título do Certificado",
+paginas:
+"Páginas",
+blMates:
+"BL / Mate's",
+nomeNavio:
+"Nome do Navio",
+ operacaoPossuiCertificados:
+        "Esta operação já possui certificados cadastrados.",
+
+    desejaAdicionarCertificados:
+        "Deseja adicionar novos certificados a esta mesma operação?",
+
+    adicionar:
+        "Adicionar",
+
+    adicionarCertificados:
+        "Adicionar Certificados",
+
+    fechar:
+        "Fechar",
+
+    selecioneCertificadoSubstituir:
+        "Selecione o Certificado a Substituir",
+
+    novoNumeroCertificado:
+        "Novo Número do Certificado",
+
+    bl:
+        "BL",
+        controleCertificados:
+        "Controle de Certificados",
+
+        /* SUBSTITUIÇÃO */
+
+        substituirCertificado: "Substituir Certificado",
+        ordemServico: "Ordem de Serviço",
+        digiteOS: "Digite a Ordem de Serviço",
+        digiteCertificado: "Digite o Número do Certificado",
+        buscar: "Buscar",
+        operacaoLocalizada: "Operação Localizada",
+        navio: "Navio",
+        responsavel: "Responsável",
+        certificadosDisponiveis: "Certificados Disponíveis",
+        todos: "Todos",
+        selecionarTodos: "Selecionar Todos",
+        selecionados: "Selecionados",
+        prepararSubstituicao:
+        "Preparar Substituição",
+        limparSelecao:
+        "Limpar Seleção",
+         novoCertificado:
+        "Novo Certificado",
+        digiteOS:
+    "Digite a Ordem de Serviço",
+    digiteCertificado:
+    "Digite o Número do Certificado",
+     cliente: "Cliente",
+        responsavel: "Responsável",
+        emissaoEm: "Emissão em",
+        ordemServico: "Ordem de Serviço",
+        dataEmissao: "Data de Emissão",
+        certificados: "Certificados",
+        todosTipos: "Todos os Tipos",
+        todosBLs: "Todos os BLs",
+        historico: "Histórico",
+        motivo: "Motivo",
+             verPDF: "Ver PDF",
+    baixarPDF: "Baixar PDF",
+    cancelarSelecionados: "Cancelar Selecionados",
+    historico: "Histórico",
+motivoReemissao:
+    "Motivo da Reemissão",
+
+clientePediu:
+    "Cliente pediu",
+
+erroExecucao:
+    "Erro de execução",
+
+problemaImpressao:
+    "Problema na impressão",
+
+clienteOutroPais:
+    "Cliente Solicitou emissão em outro país",
+        
+
+        /* CONSULTA */
+
+        consulta: "Consulta",
+        papelSeguranca: "Papel de Segurança",
+        certificadoEletronico: "Certificado Eletrônico",
+        adicionadosRecentemente: "Adicionados Recentemente",
+        emissaoEm: "Emissão em",
+        certificados: "Certificados",
+        verPDF: "Ver PDF",
+        baixarPDF: "Baixar PDF",
+        cancelarSelecionados: "Cancelar Selecionados",
+        resultadosPesquisa: "Resultados da Pesquisa",
+        exibindoResultados: "Exibindo resultado(s) da pesquisa",
+         tipoPesquisa:
+        "Tipo de Pesquisa",
+
+    digitePesquisa:
+        "Digite a informação para pesquisa",
+        cancelado: "Cancelado",
+
+    substituido: "Substituído",
+
+    emitido: "Emitido",
+
+    motivo: "Motivo",
+    confirmarSubstituicao: "Confirmar Reemissão",
+       
+
+        /* RELATÓRIOS */
+
+        relatorios: "Relatórios",
+        filtros: "Filtros",
+        dataInicial: "Data Inicial",
+        dataFinal: "Data Final",
+        modalidade: "Modalidade",
+        aplicar: "Aplicar",
+        limpar: "Limpar",
+        resumoExecucao: "Resumo Executivo",
+        producaoExecucao: "Produção por Responsável",
+        producaoPaginas: "Produção por Páginas",
+        eletronicosFisicos: "Eletrônicos x Físicos",
+        equipe: "Equipe",
+        quemMaisEmitiu: "Quem Mais Emitiu",
+        metrica: "Métrica",
+        quemMaisCancelou: "Quem Mais Cancelou",
+        quemMaisReemitiu: "Quem Mais Reemitiu",
+        cancelamentosMotivo: "Cancelamentos por Motivo",
+        reemissoesMotivo: "Reemissões por Motivo",
+        topClientes: "Top 15 Clientes",
+        variacaoCliente: "Variação por Cliente",
+        variacaoResponsavel: "Variação por Responsável",
+        qualidadeOperacional: "Qualidade Operacional",
+        taxaCancelamento: "Taxa de Cancelamento",
+        taxaReemissao: "Taxa de Reemissão",
+        indiceRetrabalho: "Índice de Retrabalho",
+        exportacao: "Exportação",
+        exportarExcel: "Exportar Excel",
+        exportarPDF: "Exportar PDF",
+         quemMaisEmitiuOS: "Quem Mais Emitiu (O/S)",
+
+    quemMaisEmitiuPaginas: "Quem Mais Emitiu (Páginas)",
+
+    topClientesPaginas: "Top 15 Clientes por Páginas",
+
+    },
+
+    en: {
+
+        /* DASHBOARD */
+
+        emitidos: "Issued",
+        cancelados: "Cancelled",
+        reemitidos: "Reissued",
+        eletronicos: "Electronic",
+        fisicos: "Paper",
+        emissaoSemanal: "Weekly Issuance",
+        hoje: "Today",
+        ontem: "Yesterday",
+        controleCertificados:
+        "Certificate Control",
+
+        /* ADICIONAR CERTIFICADO */
+
+        adicionarCertificado: "Add Certificate",
+        responsavelRegistro: "Record Owner",
+        cliente: "Client",
+        localEmissao: "Certificate Issuance Location / Digital",
+        arquivoPDF: "PDF File",
+        escolherFicheiros: "Choose Files",
+        nenhumFicheiro: "No file selected",
+        lerCertificado: "Read Certificate",
+        dadosIdentificados: "Identified Data",
+        tipo: "Type",
+        fisico: "Paper",
+        digital: "Digital",
+        os: "Work Order",
+        nomeNavio: "Vessel Name",
+        blMates: "Bill of Lading / Mate's Receipt",
+        dataEmissao: "Issue Date",
+        quantidade: "Quantity",
+        certificadosIdentificados: "Identified Certificates",
+        numeroCertificado: "Certificate Number",
+        tipoCertificado: "Certificate Type",
+        paginas: "Pages",
+        salvarCertificados: "Save Certificates",
+        dataEmissaoIdentificada:
+    "Date identified in certificate",
+
+quantidadeIdentificada:
+    "Identified Quantity",
+
+numeroCertificado:
+    "Certificate Number",
+
+tituloCertificado:
+    "Certificate Title",
+
+paginas:
+    "Pages",
+
+blMates:
+    "B/L / Mate's Receipt",
+
+nomeNavio:
+    "Vessel Name",
+     operacaoPossuiCertificados:
+        "This operation already has registered certificates.",
+
+    desejaAdicionarCertificados:
+        "Do you want to add new certificates to this operation?",
+
+    adicionar:
+        "Add",
+
+    adicionarCertificados:
+        "Add Certificates",
+
+    fechar:
+        "Close",
+
+    selecioneCertificadoSubstituir:
+        "Select the Certificate to Replace",
+
+    novoNumeroCertificado:
+        "New Certificate Number",
+
+    bl:
+        "BL",
+
+        /* SUBSTITUIÇÃO */
+
+        substituirCertificado: "Replace Certificate",
+        ordemServico: "Work Order",
+        digiteOS: "Enter Work Order",
+        digiteCertificado: "Enter Certificate Number",
+        buscar: "Search",
+        operacaoLocalizada: "Operation Found",
+        navio: "Vessel",
+        responsavel: "Responsible",
+        certificadosDisponiveis: "Available Certificates",
+        todos: "All",
+        selecionarTodos: "Select All",
+        selecionados: "Selected",
+        prepararSubstituicao:
+        "Prepare Replacement",
+        limparSelecao:
+        "Clear Selection",
+         novoCertificado:
+        "New Certificate",
+        digiteOS:
+    "Enter Work Order",
+digiteCertificado:
+    "Enter Certificate Number",
+     os: "Work Order",
+    cliente: "Client",
+    responsavel: "Responsible",
+    emissaoEm: "Issued On",
+    ordemServico: "Work Order",
+    dataEmissao: "Issue Date",
+    certificados: "Certificates",
+    todosTipos: "All Certificate Types",
+    todosBLs: "All BLs",
+    historico: "History",
+    motivo: "Reason",
+    cancelado: "Cancelled",
+    substituido: "Replaced",
+    emitido: "Issued",
+    cancelado: "Cancelled",
+    substituido: "Replaced",
+    emitido: "Issued",
+    motivo: "Reason",
+motivoReemissao:
+    "Reason for Reissue",
+clientePediu:
+    "Requested by Client",
+erroExecucao:
+    "Execution Error",
+problemaImpressao:
+    "Printing Issue",
+clienteOutroPais:
+    "Client Requested Issuance in Another Country",   
+    confirmarSubstituicao:"Confirm Reissuance",
+
+        /* CONSULTA */
+
+        consulta: "Search",
+        papelSeguranca: "Security Paper",
+        certificadoEletronico: "Electronic Certificate",
+        adicionadosRecentemente: "Recently Added",
+        emissaoEm: "Issued On",
+        certificados: "Certificates",
+        verPDF: "View PDF",
+        baixarPDF: "Download PDF",
+        cancelarSelecionados: "Cancel Selected",
+        resultadosPesquisa: "Search Results",
+        exibindoResultados: "Displaying search result(s)",
+        tipoPesquisa:
+        "Search Type",
+    digitePesquisa:
+        "Enter information to search",
+        
+
+        /* RELATÓRIOS */
+
+        relatorios: "Reports",
+        filtros: "Filters",
+        dataInicial: "Start Date",
+        dataFinal: "End Date",
+        modalidade: "Mode",
+        aplicar: "Apply",
+        limpar: "Clear",
+        resumoExecucao: "Executive Summary",
+        producaoExecucao: "Production by Responsible",
+        producaoPaginas: "Production by Pages",
+        eletronicosFisicos: "Electronic vs Paper",
+        equipe: "Team",
+        quemMaisEmitiu: "Top Issuer",
+        metrica: "Metric",
+        quemMaisCancelou: "Top Canceller",
+        quemMaisReemitiu: "Top Reissuer",
+        cancelamentosMotivo: "Cancellations by Reason",
+        reemissoesMotivo: "Reissues by Reason",
+        topClientes: "Top 15 Clients",
+        variacaoCliente: "Variation by Client",
+        variacaoResponsavel: "Variation by Responsible",
+        qualidadeOperacional: "Operational Quality",
+        taxaCancelamento: "Cancellation Rate",
+        taxaReemissao: "Reissue Rate",
+        indiceRetrabalho: "Rework Index",
+        exportacao: "Export",
+        exportarExcel: "Export Excel",
+        exportarPDF: "Export PDF",
+         quemMaisEmitiuOS: "Top Issuer (Work Orders)",
+
+    quemMaisEmitiuPaginas: "Top Issuer (Pages)",
+
+    topClientesPaginas: "Top 15 Clients by Pages",
+
+    },
+
+    es: {
+
+        /* DASHBOARD */
+
+        emitidos: "Emitidos",
+        cancelados: "Cancelados",
+        reemitidos: "Reemitidos",
+        eletronicos: "Electrónicos",
+        fisicos: "Físicos",
+        emissaoSemanal: "Emisión Semanal",
+        hoje: "Hoy",
+        ontem: "Ayer",
+
+    controleCertificados:
+        "Control de Certificados",
+
+        /* ADICIONAR CERTIFICADO */
+
+        adicionarCertificado: "Agregar Certificado",
+        responsavelRegistro: "Responsable del Registro",
+        cliente: "Cliente",
+        localEmissao: "Lugar de Emisión del Certificado / Digital",
+        arquivoPDF: "Archivo PDF",
+        escolherFicheiros: "Seleccionar Archivos",
+        nenhumFicheiro: "Ningún archivo seleccionado",
+        lerCertificado: "Leer Certificado",
+        dadosIdentificados: "Datos Identificados",
+        tipo: "Tipo",
+        fisico: "Físico",
+        digital: "Digital",
+        os: "Orden de Servicio",
+        nomeNavio: "Nombre del Buque",
+        blMates: "Bill of Lading / Mate's Receipt",
+        dataEmissao: "Fecha de Emisión",
+        quantidade: "Cantidad",
+        certificadosIdentificados: "Certificados Identificados",
+        numeroCertificado: "Número de Certificado",
+        tipoCertificado: "Tipo de Certificado",
+        paginas: "Páginas",
+        salvarCertificados: "Guardar Certificados",
+        dataEmissaoIdentificada:
+    "Fecha identificada en el certificado",
+quantidadeIdentificada:
+    "Cantidad Identificada",
+numeroCertificado:
+    "Número del Certificado",
+tituloCertificado:
+    "Título del Certificado",
+paginas:
+    "Páginas",
+blMates:
+    "Conocimiento de Embarque / Mate's Receipt",
+nomeNavio:
+    "Nombre del Buque",
+    operacaoPossuiCertificados:
+        "Esta operación ya tiene certificados registrados.",
+
+    desejaAdicionarCertificados:
+        "¿Desea agregar nuevos certificados a esta misma operación?",
+
+    adicionar:
+        "Agregar",
+
+    adicionarCertificados:
+        "Agregar Certificados",
+
+    fechar:
+        "Cerrar",
+
+    selecioneCertificadoSubstituir:
+        "Seleccione el Certificado a Sustituir",
+
+    novoNumeroCertificado:
+        "Nuevo Número de Certificado",
+
+    bl:
+        "BL",
+
+        /* SUBSTITUIÇÃO */
+
+        substituirCertificado: "Sustituir Certificado",
+        ordemServico: "Orden de Servicio",
+        digiteOS: "Ingrese la Orden de Servicio",
+        digiteCertificado: "Ingrese el Número del Certificado",
+        buscar: "Buscar",
+        operacaoLocalizada: "Operación Encontrada",
+        navio: "Buque",
+        responsavel: "Responsable",
+        certificadosDisponiveis: "Certificados Disponibles",
+        todos: "Todos",
+        selecionarTodos: "Seleccionar Todos",
+        selecionados: "Seleccionados",
+          prepararSubstituicao:
+        "Preparar Sustitución",
+         limparSelecao:
+        "Limpiar Selección",
+         os: "Orden de Servicio",
+     cliente: "Cliente",
+    responsavel: "Responsable",
+    emissaoEm: "Fecha de Emisión",
+    ordemServico: "Orden de Servicio",
+    dataEmissao: "Fecha de Emisión",
+    certificados: "Certificados",
+    todosTipos: "Todos los Tipos",
+    todosBLs: "Todos los BLs",
+    historico: "Historial",
+    motivo: "Motivo",
+    cancelado: "Cancelado",
+    substituido: "Sustituido",
+    emitido: "Emitido",
+motivoReemissao:
+    "Motivo de la Reemisión",
+clientePediu:
+    "Solicitado por el Cliente",
+erroExecucao:
+    "Error de Ejecución",
+problemaImpressao:
+    "Problema de Impresión",
+clienteOutroPais:
+    "El Cliente Solicitó la Emisión en Otro País",
+    confirmarSubstituicao:"Confirmar Reemisión",
+    
+        /* CONSULTA */
+
+        consulta: "Consulta",
+        papelSeguranca: "Papel de Seguridad",
+        certificadoEletronico: "Certificado Electrónico",
+        adicionadosRecentemente: "Añadidos Recientemente",
+        emissaoEm: "Emitido el",
+        certificados: "Certificados",
+        verPDF: "Ver PDF",
+        baixarPDF: "Descargar PDF",
+        cancelarSelecionados: "Cancelar Seleccionados",
+        resultadosPesquisa: "Resultados de la Búsqueda",
+        exibindoResultados: "Mostrando resultado(s) de búsqueda",
+         novoCertificado:
+        "Nuevo Certificado",
+        digiteOS:
+    "Ingrese la Orden de Servicio",  
+digiteCertificado:
+    "Ingrese el Número del Certificado",
+      tipoPesquisa:
+        "Tipo de Búsqueda",
+    digitePesquisa:
+        "Ingrese la información para buscar",
+         cancelado: "Cancelado",
+
+    substituido: "Sustituido",
+
+    emitido: "Emitido",
+
+    motivo: "Motivo",
+        
+
+        /* RELATÓRIOS */
+
+        relatorios: "Informes",
+        filtros: "Filtros",
+        dataInicial: "Fecha Inicial",
+        dataFinal: "Fecha Final",
+        modalidade: "Modalidad",
+        aplicar: "Aplicar",
+        limpar: "Limpiar",
+        resumoExecucao: "Resumen Ejecutivo",
+        producaoExecucao: "Producción por Responsable",
+        producaoPaginas: "Producción por Páginas",
+        eletronicosFisicos: "Electrónicos vs Físicos",
+        equipe: "Equipo",
+        quemMaisEmitiu: "Quién Más Emitió",
+        metrica: "Métrica",
+        quemMaisCancelou: "Quién Más Canceló",
+        quemMaisReemitiu: "Quién Más Reemitió",
+        cancelamentosMotivo: "Cancelaciones por Motivo",
+        reemissoesMotivo: "Reemisiones por Motivo",
+        topClientes: "Top 15 Clientes",
+        variacaoCliente: "Variación por Cliente",
+        variacaoResponsavel: "Variación por Responsable",
+        qualidadeOperacional: "Calidad Operacional",
+        taxaCancelamento: "Tasa de Cancelación",
+        taxaReemissao: "Tasa de Reemisión",
+        indiceRetrabalho: "Índice de Retrabajo",
+        exportacao: "Exportación",
+        exportarExcel: "Exportar Excel",
+        exportarPDF: "Exportar PDF",
+            quemMaisEmitiuOS: "Quién Más Emitió (Órdenes de Servicio)",
+
+    quemMaisEmitiuPaginas: "Quién Más Emitió (Páginas)",
+
+    topClientesPaginas: "Top 15 Clientes por Páginas",
+
+    }
+
+};
+
+function traduzir(chave){
+
+    return traducoes
+        [idiomaAtual]
+        [chave]
+
+        ||
+
+        chave;
+
+}
+
+function atualizarIdioma(){
+
+    document
+        .querySelectorAll(
+            "[data-traducao]"
+        )
+        .forEach(function(item){
+
+            let chave =
+                item.dataset.traducao;
+
+            item.textContent =
+                traduzir(
+                    chave
+                );
+
+        });
+
+    document
+        .querySelectorAll(
+            "[data-placeholder]"
+        )
+        .forEach(function(item){
+
+            let chave =
+                item.dataset.placeholder;
+
+            item.placeholder =
+                traduzir(
+                    chave
+                );
+
+        });
+        
+        atualizarConsulta();
+}
+/* =====================================
+   CARREGAMENTO INICIAL
+===================================== */
+
+window.onload = function(){
+
+    let idioma =
+
+        localStorage.getItem(
+            "idiomaSistema"
+        );
+
+    if(idioma){
+
+        document.getElementById(
+            "idiomaSistema"
+        ).value = idioma;
+
+    }
+
+    let paginaAtual =
+
+        sessionStorage.getItem(
+            "paginaAtual"
+        ) || "dashboard";
+
+    mostrar(
+        paginaAtual
+    );
+
+    atualizarTipoPorEmissao();
+
+    document.documentElement.style.visibility =
+        "visible";
+
+};
+
+
+/* -------------------------------------
+   LEITURA PDF / OCR
+------------------------------------- */
+
+/* =====================================
+   V5.6 EXECUTIVA
+===================================== */
+
+/* -------------------------------------
+   NAVEGAÇÃO ENTRE PÁGINAS
+------------------------------------- */
+
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+function mostrar(id){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(pagina){
+
+            pagina.style.display = "none";
+
+        });
+
+    const paginaSelecionada =
+        document.getElementById(id);
+
+    if(paginaSelecionada){
+
+        paginaSelecionada.style.display =
+            "block";
+
+    }
+
+    sessionStorage.setItem(
+        "paginaAtual",
+        id
+    );
+
+    if(id === "dashboard"){
+
+        atualizarDashboard();
+
+    }
+
+    if(id === "consulta"){
+
+        atualizarConsulta();
+
+    }
+
+   if(id === "relatorios"){
+
+    carregarFiltrosRelatorios();
+
+    atualizarResumoExecutivo();
+
+    atualizarGraficoProducao();
+
+    atualizarGraficoPaginas();
+
+    atualizarGraficoModalidade();
+
+    atualizarGraficoEquipe();
+
+    atualizarGraficoMotivosCancelamento();
+
+    atualizarGraficoMotivosReemissao();
+
+    atualizarGraficoTopClientes();
+
+    atualizarGraficoTopClientesPaginas();
+
+    atualizarGraficoVariacaoCliente();
+
+    atualizarGraficoVariacaoResponsavel();
+
+    atualizarQualidadeOperacional();
+
+}
+
+}
+
+/* -------------------------------------
+   LEITURA PDF / OCR
+------------------------------------- */
+
+async function lerCertificado(){
+
+    abrirModalLeitura();
+
+    const arquivo =
+        document.getElementById(
+            "arquivoPDF"
+        );
+
+    if(
+        !arquivo ||
+        arquivo.files.length === 0
+    ){
+
+        alert(
+            "Selecione um PDF."
+        );
+
+        return;
+
+    }
+    
+    const file =
+        arquivo.files[0];
+
+        pdfNomeAtual = file.name;
+
+        const readerBase64 = new FileReader();
+
+readerBase64.onload = function(e){
+
+    pdfBase64Atual =
+        e.target.result.split(",")[1];
+
+};
+
+readerBase64.readAsDataURL(file);
+
+    const reader =
+        new FileReader();
+
+    reader.onload =
+        async function(){
+
+            const typedArray =
+                new Uint8Array(
+                    reader.result
+                );
+
+            const pdf =
+                await pdfjsLib
+                    .getDocument(
+                        typedArray
+                    )
+                    .promise;
+
+            let textoCompleto = "";
+
+            let certificadosEncontrados = [];
+
+            let paginasValidas = 0;
+                        
+            for(
+                let pagina = 1;
+                pagina <= pdf.numPages;
+                pagina++
+            ){
+
+                const page =
+                    await pdf.getPage(
+                        pagina
+                    );
+
+                const content =
+                    await page.getTextContent();
+
+                                       
+                let textoPagina =
+                    content.items
+                        .map(
+                            item => item.str
+                        )
+                        .join(" ");
+
+                        console.log(
+    "=== PAGINA " + pagina + " ==="
+);
+
+console.log(
+    textoPagina
+);
+
+                if(
+                    textoPagina.trim() === ""
+                ){
+
+                    console.log(
+                        "PDF SCANEADO DETECTADO"
+                    );
+
+                    const viewport =
+                        page.getViewport({
+                            scale:2
+                        });
+
+                    const canvas =
+                        document.createElement(
+                            "canvas"
+                        );
+
+                    const context =
+                        canvas.getContext(
+                            "2d"
+                        );
+
+                    canvas.width =
+                        viewport.width;
+
+                    canvas.height =
+                        viewport.height;
+
+                    await page.render({
+
+                        canvasContext:
+                            context,
+
+                        viewport:
+                            viewport
+
+                    }).promise;
+
+                    textoPagina =
+                        await testarOCRImagem(
+                            canvas
+                        );
+
+                        
+
+                        console.log(
+    "OCR TEXTO:",
+    textoPagina
+);
+
+                }
+
+                textoCompleto +=
+
+                    "\n\n=== PÁGINA " +
+
+                    pagina +
+
+                    " ===\n\n" +
+
+                    textoPagina;
+
+                /* =====================
+                   IDENTIFICAÇÃO DOS
+                   CERTIFICADOS
+                ===================== */
+
+                let tipoCertificado = null;
+
+let candidatos = [];
+
+/* PDF DIGITAL */
+
+if(
+    content &&
+    content.items
+){
+
+    content.items.forEach(function(item){
+
+        let texto =
+            item.str.trim();
+
+        if(
+
+            texto
+                .toUpperCase()
+                .includes(
+                    "CERTIFICATE"
+                )
+
+            &&
+
+            !texto
+                .toUpperCase()
+                .includes(
+                    "THIS CERTIFICATE"
+                )
+
+            &&
+
+            texto.length > 10
+
+        ){
+
+            candidatos.push(
+                texto
+            );
+
+        }
+
+    });
+
+}
+
+/* OCR / SCAN */
+
+textoPagina
+    .split(/[\n\r]+|\.\s+/)
+    .forEach(function(texto){
+
+        texto =
+            texto.trim();
+
+        let textoMaiusculo =
+    texto.toUpperCase();
+
+if(
+
+    (
+        textoMaiusculo.includes("CERTIFICATE")
+        ||
+        textoMaiusculo.includes("CERTIFICAT")
+        ||
+        textoMaiusculo.includes("CERTIFICATI")
+        ||
+        textoMaiusculo.includes("CERTIFIC")
+        ||
+        textoMaiusculo.includes("FICATE")
+        ||
+        textoMaiusculo.includes("CERTIF")
+    )
+
+    &&
+
+    !textoMaiusculo.includes(
+        "THIS CERTIFICATE"
+    )
+
+    &&
+
+    texto.length > 10
+
+){
+
+
+            candidatos.push(
+                texto
+            );
+
+        }
+
+    });
+
+candidatos =
+    [...new Set(
+        candidatos
+    )];
+
+if(candidatos.length > 0){
+
+    let melhorTitulo = candidatos.find(function(item){
+
+        let texto =
+            item.toUpperCase()
+                .trim();
+
+        return (
+
+            texto.includes(
+                "CERTIFICATE OF"
+            )
+
+            ||
+
+            texto.endsWith(
+                "CERTIFICATE"
+            )
+
+        )
+
+        &&
+
+        texto.length < 80;
+
+    });
+
+    tipoCertificado =
+
+        (
+            melhorTitulo ||
+            candidatos[0]
+        )
+
+        .replace(/\s+/g," ")
+        .trim();
+
+}
+
+console.log(
+    "TITULO FINAL:",
+    tipoCertificado
+);
+
+console.log(
+    "CANDIDATOS:",
+    candidatos
+);
+
+console.log(
+    "CERTIFICADO:",
+    tipoCertificado
+);
+
+                let numeroCertificado =
+
+                    textoPagina.match(
+                        /BRCGH\d+/i
+                    );
+
+                if(!numeroCertificado){
+
+                    numeroCertificado =
+
+                        textoPagina.match(
+                            /P\s*\d{6,}/i
+                        );
+
+                }
+
+                if(tipoCertificado){
+
+                    paginasValidas++;
+
+                }
+                
+                if(
+                    tipoCertificado &&
+                    numeroCertificado
+                ){
+
+                    certificadosEncontrados.push({
+
+                        numero:
+                            numeroCertificado[0]
+                            .replace(/\s+/g,""),
+
+                        tipo:
+                            tipoCertificado,
+
+                        pagina:
+                            pagina
+
+                    });
+
+                }
+
+            }
+
+            /* =====================
+               EXTRAÇÃO CAMPOS
+            ===================== */
+
+            const osEncontrada =
+                textoCompleto.match(
+                    /BR-CGH-\d+/i
+                );
+
+                console.log(
+    "OS ENCONTRADA:",
+    osEncontrada
+);
+
+       /* =====================
+   NAVIO
+===================== */
+
+let navioEncontrado =
+    textoCompleto.match(
+        /VESSEL NAME\s+([A-Z0-9\s\-]+?)\s+DESCRIPTION OF GOODS/i
+    );
+
+if(navioEncontrado){
+
+    navioEncontrado[0] =
+
+        navioEncontrado[1]
+
+            .replace(/\s+/g," ")
+
+            .trim();
+
+}
+
+/* =====================
+   QUANTIDADE
+===================== */
+
+let quantidadeEncontrada =
+    textoCompleto.match(
+        /QUANTITY\s+(\d{1,3}(?:,\d{3})*\.\d{3})\s*(?:MT|METRIC\s+TONS)/i
+    );
+
+if(!quantidadeEncontrada){
+
+    quantidadeEncontrada =
+        textoCompleto.match(
+            /(\d{1,3}(?:,\d{3})*\.\d{3})\s*(?:MT|METRIC\s+TONS)/i
+        );
+
+}
+
+/* =====================
+   DATA DE EMISSÃO
+===================== */
+
+let dataEncontrada =
+
+    textoCompleto.match(
+        /S[ÃA]O PAULO,\s*BRAZIL,\s*(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d+(?:ST|ND|RD|TH),\s+\d{4}/i
+    );
+
+if(!dataEncontrada){
+
+    let datasEncontradas =
+        textoCompleto.match(
+            /(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER)\s+\d+(?:ST|ND|RD|TH),\s+\d{4}/gi
+        );
+
+    if(
+        datasEncontradas &&
+        datasEncontradas.length > 0
+    ){
+
+        dataEncontrada = [
+            datasEncontradas[0]
+        ];
+
+    }
+
+}
+
+/* =====================
+   BILL OF LADING / MATE'S
+===================== */
+
+let blEncontrado =
+
+    // BILL OF LADING - PDF DIGITAL
+    textoCompleto.match(
+        /BILL\s+OF\s+LADING(?:\s+NO\.)?\s+([\d\sA-Z]+DATED\s+[A-Z]+\s+\d+(?:ST|ND|RD|TH),\s+\d{4})/i
+    );
+
+if (!blEncontrado) {
+
+    // BILL OF LADING - SCAN / OCR
+    let linhaBL = textoCompleto
+        .split('\n')
+        .find(linha =>
+            /BILL\s+OF\s+LADING/i.test(linha)
+        );
+
+    if (linhaBL) {
+        blEncontrado = [linhaBL.trim()];
+    }
+
+}
+
+if (blEncontrado) {
+
+    blEncontrado[0] = blEncontrado[0]
+        .replace(/\s+/g, ' ')
+        .trim();
+
+}
+else {
+
+    // MATE'S RECEIPT - PDF DIGITAL
+    blEncontrado =
+        textoCompleto.match(
+            /MATE'?S\s+RECEIPT[\s\S]*?(?=WE,\s*COTECNA|SHIPPER|CONSIGNEE|NOTIFY|$)/i
+        );
+
+    if (!blEncontrado) {
+
+        // MATE'S RECEIPT - SCAN / OCR
+        let linhas = textoCompleto.split('\n');
+
+        let indiceMate = linhas.findIndex(linha =>
+            /MATE'?S\s+RECEIPT/i.test(linha)
+        );
+
+        if (indiceMate >= 0) {
+
+            let resultado = linhas[indiceMate];
+
+            // OCR dividiu em duas linhas
+            if (
+                linhas[indiceMate + 1] &&
+                /DATED|\d{4}/i.test(linhas[indiceMate + 1])
+            ) {
+                resultado += ' ' + linhas[indiceMate + 1];
+            }
+
+            blEncontrado = [
+                resultado
+                    .replace(/\s+/g, ' ')
+                    .trim()
+            ];
+        }
+
+    }
+
+    if (blEncontrado) {
+
+        blEncontrado[0] = blEncontrado[0]
+            .replace(/\s+/g, ' ')
+            .trim();
+
+    }
+
+}
+let operacoes =
+    JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+let operacaoExistente =
+    operacoes.find(function(op){
+
+        return (
+            op.os &&
+            osEncontrada &&
+            op.os === osEncontrada[0]
+        );
+
+    });
+
+if(
+    operacaoExistente &&
+    !modoAdicionarCertificado
+){
+
+    let paginaJaExiste =
+        operacaoExistente.certificados &&
+        operacaoExistente.certificados.some(function(cert){
+
+            return (
+                cert.pagina &&
+                paginaEncontrada &&
+                Number(cert.pagina) === Number(paginaEncontrada[0])
+            );
+
+        });
+
+    if(paginaJaExiste){
+
+        abrirModalAdicionarCertificado();
+
+        return;
+
+    }
+
+}
+
+            /* =====================
+               PREENCHIMENTO
+            ===================== */
+
+            if(osEncontrada){
+
+                document.getElementById(
+                    "os"
+                ).value =
+                    osEncontrada[0];
+
+            }
+
+            if(navioEncontrado){
+
+                document.getElementById(
+                    "navio"
+                ).value =
+
+                    navioEncontrado[0]
+                        .replace(/\s+/g," ")
+                        .trim();
+
+            }
+
+            if(quantidadeEncontrada){
+
+                document.getElementById(
+                    "quantidadeOCR"
+                ).value =
+
+                    quantidadeEncontrada[1]
+                        .replace(",","");
+
+            }
+
+            if(dataEncontrada){
+
+                document.getElementById(
+                    "dataEmissao"
+                ).value =
+
+                    dataEncontrada[0]
+                        .replace(
+                            /SAO PAULO.*?BRAZIL,\s*/i,
+                            ""
+                        );
+
+            }
+
+            if(blEncontrado){
+
+                document.getElementById(
+                    "bl"
+                ).value =
+                    blEncontrado[0];
+
+            }
+
+            /* =====================
+               CERTIFICADOS
+            ===================== */
+
+            const lista =
+                document.getElementById(
+                    "listaCertificados"
+                );
+
+            if(lista){
+
+                // lista.innerHTML = "";
+
+                certificadosEncontrados.forEach(function(cert){
+
+    lista.innerHTML += `
+
+        <div class="certificadoLinha">
+
+            <input
+                type="text"
+                class="numeroCertificado"
+                value="${cert.numero}"
+                readonly>
+
+            <input
+                type="text"
+                class="tipoCertificadoLinha"
+                value="${cert.tipo}"
+                readonly>
+
+            <input
+                type="number"
+                class="quantidadeCertificado"
+                value="${document.getElementById("quantidadeOCR").value || 1}"
+                readonly>
+
+            <input
+                type="number"
+                class="paginasCertificado"
+                value="${cert.paginas || 1}"
+                readonly>
+
+            <input
+                type="text"
+                class="blCertificado"
+                value="${blEncontrado ? blEncontrado[0] : "-"}"
+                readonly>
+
+        </div>
+
+    `;
+
+});
+
+}
+
+            // console.clear();
+
+            console.log(
+                "PDF LIDO\n\n",
+                textoCompleto
+            );
+
+            console.log(
+                "CERTIFICADOS ENCONTRADOS",
+                certificadosEncontrados
+            );
+
+            console.log(
+                "PÁGINAS VÁLIDAS",
+                paginasValidas
+            );
+
+fecharModalLeitura();
+
+            alert(
+                "✅ PDF processado."
+            );
+
+        };
+
+    reader.readAsArrayBuffer(
+        file
+    );
+
+}
+
+async function testarOCRImagem(canvas){
+
+    try{
+
+        console.log(
+            "OCR INICIADO..."
+        );
+
+        const resultado =
+            await Tesseract.recognize(
+
+                canvas,
+
+                "eng",
+
+                {
+                    logger: m =>
+                        console.log(m)
+                }
+
+            );
+
+        console.log(
+            "OCR CONCLUÍDO"
+        );
+
+        console.log(
+            resultado.data.text
+        );
+
+        return resultado.data.text;
+
+    }
+    catch(erro){
+
+        console.error(
+            "ERRO OCR:",
+            erro
+        );
+
+        console.log(
+    "OCR TEXTO COMPLETO:"
+);
+
+console.log(
+    resultado.data.text
+);
+
+        return "";
+
+    }
+
+}
+
+function atualizarTipoPorEmissao(){
+
+    const emissao =
+        document.getElementById(
+            "emissaoEm"
+        );
+
+    const tipo =
+        document.getElementById(
+            "tipoCertificado"
+        );
+
+    if(
+        !emissao ||
+        !tipo
+    ){
+        return;
+    }
+
+    const localSelecionado =
+        emissao.value.trim();
+
+    if(
+        localSelecionado ===
+        "E-Certificate"
+    ){
+
+        tipo.value =
+            "Eletrônico";
+
+    }else{
+
+        tipo.value =
+            "Físico";
+
+    }
+
+}
+
+function habilitarCampo(idCampo){
+
+    let campo =
+        document.getElementById(
+            idCampo
+        );
+
+    if(campo){
+
+        campo.removeAttribute(
+            "readonly"
+        );
+
+            campo.style.background =
+            "#fff8dc";
+
+    }
+
+}
+
+async function uploadPDFSharePoint() {
+
+    const response = await fetch(
+        "https://default4531d98473d04439a1064a8a44ddb8.c7.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/05/workflows/1f672c73d3d54ddfb221ed2faebed0b8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YffpU5zEeurz3dfPktbqQaJ-KILpw6f7d0p-qCCsBJA",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                fileName: pdfNomeAtual,
+                fileContent: pdfBase64Atual
+            })
+        }
+    );
+
+    return await response.json();
+
+}
+
+async function salvarCertificado(){
+
+    const responsavel =
+        document.getElementById(
+            "responsavel"
+        )?.value || "";
+
+    const cliente =
+        document.getElementById(
+            "cliente"
+        )?.value || "";
+
+    let emissaoEm =
+        document.getElementById(
+            "emissaoEm"
+        )?.value || "";
+
+    if(emissaoEm === "Outros"){
+
+        emissaoEm =
+            document.getElementById(
+                "outroLocalEmissao"
+            )?.value || "";
+
+    }
+
+    const os =
+        document.getElementById(
+            "os"
+        ).value.trim();
+
+    const navio =
+        document.getElementById(
+            "navio"
+        ).value.trim();
+
+    const bl =
+        document.getElementById(
+            "bl"
+        ).value.trim();
+
+        const dataEmissao =
+    document.getElementById(
+        "dataEmissao"
+    ).value.trim();
+
+    if(os === ""){
+
+        alert(
+            "Informe a Ordem de Serviço."
+        );
+
+        return;
+
+    }
+
+    if(cliente === ""){
+
+        alert(
+            "Informe o Cliente."
+        );
+
+        return;
+
+    }
+
+    if(responsavel === ""){
+
+        alert(
+            "Informe o Responsável."
+        );
+
+        return;
+
+    }
+
+    let numeros =
+        document.querySelectorAll(
+            ".numeroCertificado"
+        );
+
+    let tipos =
+        document.querySelectorAll(
+            ".tipoCertificadoLinha"
+        );
+
+    let bls =
+        document.querySelectorAll(
+            ".blCertificado"
+        );
+
+    let paginas =
+        document.querySelectorAll(
+            ".paginasCertificado"
+        );
+
+    let quantidades =
+        document.querySelectorAll(
+            ".quantidadeCertificado"
+        );
+
+        let resultadoUpload = null;
+
+if(pdfBase64Atual){
+
+    try{
+
+        resultadoUpload =
+            await uploadPDFSharePoint();
+
+    }catch(erro){
+
+        console.error(erro);
+
+        alert(
+            "Erro ao enviar PDF para o SharePoint."
+        );
+
+        return;
+    }
+
+}
+
+    let operacao = {
+
+        os: os,
+
+        navio: navio,
+
+        bl: bl,
+
+        cliente: cliente,
+
+        pdfNome: pdfNomeAtual,
+pdfSharePoint: resultadoUpload,
+
+        emissaoEm: emissaoEm,
+
+        modalidade:
+
+            emissaoEm ===
+            "E-Certificate"
+
+                ? "eletronico"
+
+                : "fisico",
+
+        responsavel:
+            responsavel,
+
+        dataCadastro:
+            new Date()
+            .toISOString(),
+
+        certificados: [],
+
+        historico: [
+
+            {
+
+                data:
+                    new Date()
+                    .toLocaleString(),
+
+                acao:
+                    "Emitido"
+
+            }
+
+        ]
+
+    };
+
+    for(
+        let i = 0;
+        i < numeros.length;
+        i++
+    ){
+
+        let numero =
+            numeros[i]
+            .value
+            .trim();
+
+        if(numero === ""){
+            continue;
+        }
+
+        operacao.certificados.push({
+
+            numero:
+                numero,
+
+            tipo:
+                tipos[i]
+                .value
+                .trim(),
+
+            bl:
+                bls[i]
+                .value
+                .trim(),
+
+            quantidade:
+                Number(
+                    quantidades[i]
+                    .value
+                ) || 1,
+
+            paginas:
+                Number(
+                    paginas[i]
+                    .value
+                ) || 1,
+
+            status:
+                "ativo"
+
+        });
+
+    }
+
+    if(
+        operacao.certificados.length === 0
+    ){
+
+        alert(
+            "Nenhum certificado identificado."
+        );
+
+        return;
+
+    }
+
+    let operacoes = JSON.parse(
+
+        localStorage.getItem(
+            "operacoes"
+        )
+
+    ) || [];
+
+    let existe =
+    operacoes.find(
+
+        item =>
+
+            item.os ===
+            operacao.os
+
+    );
+
+if(existe){
+
+    if(!modoAdicionarCertificado){
+
+        abrirModalOS(
+            existe
+        );
+
+        return;
+
+    }
+
+}
+
+if(
+    modoAdicionarCertificado &&
+    existe
+){
+
+    operacao.certificados.forEach(function(novoCert){
+
+       existe.certificados.push(
+    novoCert
+);
+
+    });
+
+    existe.historico.push({
+
+        data:
+            new Date()
+                .toLocaleString(),
+
+        acao:
+            "Certificado Adicionado"
+
+    });
+
+}
+else{
+
+    operacoes.push(
+        operacao
+    );
+
+}
+
+modoAdicionarCertificado = false;
+
+localStorage.setItem(
+
+    "operacoes",
+
+    JSON.stringify(
+        operacoes
+    )
+
+);
+
+atualizarDashboard();
+
+atualizarConsulta();
+
+alert(
+    "✅ Operação salva com sucesso!"
+);
+
+}
+
+/* -------------------------------------
+   EXPANDIR / RECOLHER
+------------------------------------- */
+
+function toggle(id){
+
+    const bloco =
+        document.getElementById(id);
+
+    if(!bloco){
+        return;
+    }
+
+    bloco.style.display =
+
+        bloco.style.display === "block"
+            ? "none"
+            : "block";
+
+}
+/* -------------------------------------
+   SELECIONAR TODOS
+------------------------------------- */
+
+function selecionarTodos(caixa){
+
+    const certificados =
+        document.querySelectorAll(
+            ".certificadoSelecionado"
+        );
+
+    certificados.forEach(function(item){
+
+        item.checked =
+            caixa.checked;
+
+        if(
+            typeof controlarSelecaoCertificado ===
+            "function"
+        ){
+
+            controlarSelecaoCertificado(
+                item
+            );
+
+        }
+
+    });
+
+    const contador =
+        document.getElementById(
+            "contadorSelecionados"
+        );
+
+    if(contador){
+
+        contador.innerHTML =
+
+            "Selecionados: " +
+
+            document.querySelectorAll(
+                ".certificadoSelecionado:checked"
+            ).length;
+
+    }
+
+}
+
+/* -------------------------------------
+   LIMPAR SELEÇÃO
+------------------------------------- */
+
+function limparSelecao(){
+
+    const certificados =
+        document.querySelectorAll(
+            ".certificadoSelecionado"
+        );
+
+    certificados.forEach(function(item){
+
+        item.checked = false;
+
+    });
+
+    certificadosSelecionados = [];
+
+    const contador =
+        document.getElementById(
+            "contadorSelecionados"
+        );
+
+    if(contador){
+
+        contador.innerHTML =
+            "Selecionados: 0";
+
+    }
+
+}
+/* -------------------------------------
+   CANCELAMENTO
+------------------------------------- */
+
+function cancelarSelecionados(){
+
+console.log(
+    "ENTROU EM CANCELAR"
+);
+    console.log(
+    "Checkboxes selecionados:",
+    document.querySelectorAll(
+        ".certificadoCheckbox:checked"
+    )
+);
+
+    const selecionados =
+        document.querySelectorAll(
+            ".certificadoCheckbox:checked"
+        );
+
+    if(selecionados.length === 0){
+
+        alert(
+            "⚠ Nenhum certificado selecionado."
+        );
+
+        return;
+
+    }
+
+    console.log(
+    "ABRINDO MODAL"
+);
+
+    abrirMotivoCancelamento(
+        function(motivo){
+
+            if(
+                !motivo ||
+                motivo.trim() === ""
+            ){
+                return;
+            }
+
+            executarCancelamento(
+                motivo
+            );
+
+        }
+    );
+
+}
+
+function executarCancelamento(
+    motivo
+){
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    const selecionados =
+        document.querySelectorAll(
+            ".certificadoCheckbox:checked"
+        );
+
+    selecionados.forEach(function(item){
+
+        const numero =
+            item.dataset.numero;
+
+        operacoes.forEach(function(op){
+
+            op.certificados.forEach(function(cert){
+
+                if(
+                    cert.numero === numero &&
+                    cert.status !== "cancelado"
+                ){
+
+                    cert.status =
+                        "cancelado";
+
+                    cert.motivo =
+                        motivo;
+
+                    cert.dataCancelamento =
+                        new Date()
+                        .toISOString();
+
+                    if(!op.historico){
+
+                        op.historico = [];
+
+                    }
+
+                    op.historico.push({
+
+                        data:
+                            new Date()
+                            .toLocaleString(),
+
+                        acao:
+                            "Cancelado",
+
+                        certificado:
+                            cert.numero,
+
+                        tipo:
+                            cert.tipo,
+
+                        motivo:
+                            motivo
+
+                    });
+
+                }
+
+            });
+
+            let totalCertificados =
+                op.certificados.length;
+
+            let totalCancelados =
+                op.certificados.filter(
+                    cert =>
+                        cert.status ===
+                        "cancelado"
+                ).length;
+
+            if(
+                totalCancelados ===
+                totalCertificados
+            ){
+
+                op.status =
+                    "cancelado";
+
+            }else if(
+                totalCancelados > 0
+            ){
+
+                op.status =
+                    "alterado";
+
+            }else{
+
+                op.status =
+                    "ativo";
+
+            }
+
+        });
+
+    });
+
+    localStorage.setItem(
+        "operacoes",
+        JSON.stringify(
+            operacoes
+        )
+    );
+
+    atualizarConsulta();
+
+    atualizarDashboard();
+
+    atualizarRelatorios();
+
+    alert(
+        "✅ Certificados cancelados com sucesso."
+    );
+
+}
+
+/* -------------------------------------
+   FILTROS DE RELATÓRIO
+------------------------------------- */
+
+function aplicarFiltros(){
+
+    alert(
+        "📊 Módulo de Relatórios em desenvolvimento.\n\nEsta funcionalidade será implementada após a conclusão do OCR e da Substituição em Lote."
+    );
+
+}
+
+function limparFiltros(){
+
+    document.getElementById(
+        "dataInicialRelatorio"
+    ).value = "";
+
+    document.getElementById(
+        "dataFinalRelatorio"
+    ).value = "";
+
+    document.getElementById(
+        "clienteRelatorio"
+    ).selectedIndex = 0;
+
+    document.getElementById(
+        "responsavelRelatorio"
+    ).selectedIndex = 0;
+
+    document.getElementById(
+        "modalidadeRelatorio"
+    ).selectedIndex = 0;
+
+    gerarRelatorios();
+
+}
+
+function atualizarDashboard(){
+
+    let operacoes = JSON.parse(
+        localStorage.getItem("operacoes")
+    ) || [];
+
+    let emitidosOS = 0;
+    let emitidosPagina = 0;
+
+    let emitidosHojeOS = 0;
+    let emitidosOntemOS = 0;
+
+    let emitidosHojePagina = 0;
+    let emitidosOntemPagina = 0;
+
+
+    let canceladosOS = 0;
+    let canceladosPagina = 0;
+
+    let canceladosHojeOS = 0;
+    let canceladosOntemOS = 0;
+
+    let canceladosHojePagina = 0;
+    let canceladosOntemPagina = 0;
+
+
+    let reemitidosOS = 0;
+    let reemitidosPagina = 0;
+
+    let reemitidosHojeOS = 0;
+    let reemitidosOntemOS = 0;
+
+    let reemitidosHojePagina = 0;
+    let reemitidosOntemPagina = 0;
+
+
+    let eletronicosOS = 0;
+    let eletronicosPagina = 0;
+
+    let eletronicosHojeOS = 0;
+    let eletronicosOntemOS = 0;
+
+    let eletronicosHojePagina = 0;
+    let eletronicosOntemPagina = 0;
+
+
+    let fisicosOS = 0;
+    let fisicosPagina = 0;
+
+    let fisicosHojeOS = 0;
+    let fisicosOntemOS = 0;
+
+    let fisicosHojePagina = 0;
+    let fisicosOntemPagina = 0;
+
+
+    let hojeData = new Date();
+
+    let ontemData = new Date();
+    ontemData.setDate(
+        ontemData.getDate() - 1
+    );
+
+    let inicioSemana = new Date();
+    inicioSemana.setHours(
+        0,0,0,0
+    );
+
+    inicioSemana.setDate(
+        inicioSemana.getDate() -
+        inicioSemana.getDay()
+    );
+
+
+    operacoes.forEach(function(op){
+
+        if(!op.dataCadastro){
+            return;
+        }
+
+        let dataOperacao =
+            new Date(op.dataCadastro);
+
+        if(isNaN(dataOperacao)){
+            return;
+        }
+
+        let paginasOperacao = 0;
+
+        let todosCancelados = true;
+        let todosSubstituidos = true;
+
+        op.certificados.forEach(function(cert){
+
+            let paginas =
+                Number(cert.paginas) || 1;
+
+            paginasOperacao += paginas;
+
+            if(cert.status !== "cancelado"){
+                todosCancelados = false;
+            }
+
+            if(cert.status !== "substituido"){
+                todosSubstituidos = false;
+            }
+
+
+            if(cert.status === "cancelado"){
+
+                canceladosPagina += paginas;
+
+                if(cert.dataCancelamento){
+
+                    let dataCancelamento =
+                        new Date(
+                            cert.dataCancelamento
+                        );
+
+                    if(
+                        dataCancelamento.toDateString() ===
+                        hojeData.toDateString()
+                    ){
+
+                        canceladosHojePagina +=
+                            paginas;
+
+                    }
+
+                    if(
+                        dataCancelamento.toDateString() ===
+                        ontemData.toDateString()
+                    ){
+
+                        canceladosOntemPagina +=
+                            paginas;
+
+                    }
+
+                }
+
+            }
+
+
+            if(cert.status === "substituido"){
+
+                reemitidosPagina += paginas;
+
+                let eventoSubstituicao =
+                    op.historico?.find(
+                        h =>
+                            h.certificado === cert.numero &&
+                            h.acao === "Substituído"
+                    );
+
+                if(eventoSubstituicao){
+
+                    let dataSub =
+                        new Date(
+                            eventoSubstituicao.dataEvento ||
+                            eventoSubstituicao.data
+                        );
+
+                    if(!isNaN(dataSub)){
+
+                        if(
+                            dataSub.toDateString() ===
+                            hojeData.toDateString()
+                        ){
+
+                            reemitidosHojePagina +=
+                                paginas;
+
+                        }
+
+                        if(
+                            dataSub.toDateString() ===
+                            ontemData.toDateString()
+                        ){
+
+                            reemitidosOntemPagina +=
+                                paginas;
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+
+        if(
+            dataOperacao >= inicioSemana
+        ){
+
+            emitidosOS++;
+
+            emitidosPagina +=
+                paginasOperacao;
+
+        }
+
+
+        if(
+            dataOperacao.toDateString() ===
+            hojeData.toDateString()
+        ){
+
+            emitidosHojeOS++;
+
+            emitidosHojePagina +=
+                paginasOperacao;
+
+        }
+
+
+        if(
+            dataOperacao.toDateString() ===
+            ontemData.toDateString()
+        ){
+
+            emitidosOntemOS++;
+
+            emitidosOntemPagina +=
+                paginasOperacao;
+
+        }
+
+
+        if(todosCancelados){
+
+            canceladosOS++;
+
+        }
+
+
+        if(todosSubstituidos){
+
+            reemitidosOS++;
+
+        }
+
+
+        if(
+            op.emissaoEm ===
+            "E-Certificate"
+        ){
+
+            eletronicosOS++;
+
+            eletronicosPagina +=
+                paginasOperacao;
+
+            if(
+                dataOperacao.toDateString() ===
+                hojeData.toDateString()
+            ){
+
+                eletronicosHojeOS++;
+
+                eletronicosHojePagina +=
+                    paginasOperacao;
+
+            }
+
+            if(
+                dataOperacao.toDateString() ===
+                ontemData.toDateString()
+            ){
+
+                eletronicosOntemOS++;
+
+                eletronicosOntemPagina +=
+                    paginasOperacao;
+
+            }
+
+        }else{
+
+            fisicosOS++;
+
+            fisicosPagina +=
+                paginasOperacao;
+
+            if(
+                dataOperacao.toDateString() ===
+                hojeData.toDateString()
+            ){
+
+                fisicosHojeOS++;
+
+                fisicosHojePagina +=
+                    paginasOperacao;
+
+            }
+
+            if(
+                dataOperacao.toDateString() ===
+                ontemData.toDateString()
+            ){
+
+                fisicosOntemOS++;
+
+                fisicosOntemPagina +=
+                    paginasOperacao;
+
+            }
+
+        }
+
+    });
+
+
+    document.getElementById(
+        "totalEmitidosOS"
+    ).innerText = emitidosOS;
+
+    document.getElementById(
+        "totalEmitidos"
+    ).innerText = emitidosPagina;
+
+    document.getElementById(
+        "emitidosHojeOS"
+    ).innerText = emitidosHojeOS;
+
+    document.getElementById(
+        "emitidosOntemOS"
+    ).innerText = emitidosOntemOS;
+
+    document.getElementById(
+        "emitidosHoje"
+    ).innerText = emitidosHojePagina;
+
+    document.getElementById(
+        "emitidosOntem"
+    ).innerText = emitidosOntemPagina;
+
+
+
+    document.getElementById(
+        "totalCanceladosOS"
+    ).innerText = canceladosOS;
+
+    document.getElementById(
+        "totalCancelados"
+    ).innerText = canceladosPagina;
+
+    document.getElementById(
+        "canceladosHojeOS"
+    ).innerText = canceladosHojeOS;
+
+    document.getElementById(
+        "canceladosOntemOS"
+    ).innerText = canceladosOntemOS;
+
+    document.getElementById(
+        "canceladosHoje"
+    ).innerText = canceladosHojePagina;
+
+    document.getElementById(
+        "canceladosOntem"
+    ).innerText = canceladosOntemPagina;
+
+
+
+    document.getElementById(
+        "totalReemitidosOS"
+    ).innerText = reemitidosOS;
+
+    document.getElementById(
+        "totalReemitidos"
+    ).innerText = reemitidosPagina;
+
+    document.getElementById(
+        "reemitidosHojeOS"
+    ).innerText = reemitidosHojeOS;
+
+    document.getElementById(
+        "reemitidosOntemOS"
+    ).innerText = reemitidosOntemOS;
+
+    document.getElementById(
+        "reemitidosHoje"
+    ).innerText = reemitidosHojePagina;
+
+    document.getElementById(
+        "reemitidosOntem"
+    ).innerText = reemitidosOntemPagina;
+
+
+
+    document.getElementById(
+        "totalEletronicosOS"
+    ).innerText = eletronicosOS;
+
+    document.getElementById(
+        "totalEletronicos"
+    ).innerText = eletronicosPagina;
+
+    document.getElementById(
+        "eletronicosHojeOS"
+    ).innerText = eletronicosHojeOS;
+
+    document.getElementById(
+        "eletronicosOntemOS"
+    ).innerText = eletronicosOntemOS;
+
+    document.getElementById(
+        "eletronicosHoje"
+    ).innerText = eletronicosHojePagina;
+
+    document.getElementById(
+        "eletronicosOntem"
+    ).innerText = eletronicosOntemPagina;
+
+
+
+    document.getElementById(
+        "totalFisicosOS"
+    ).innerText = fisicosOS;
+
+    document.getElementById(
+        "totalFisicos"
+    ).innerText = fisicosPagina;
+
+    document.getElementById(
+        "fisicosHojeOS"
+    ).innerText = fisicosHojeOS;
+
+    document.getElementById(
+        "fisicosOntemOS"
+    ).innerText = fisicosOntemOS;
+
+    document.getElementById(
+        "fisicosHoje"
+    ).innerText = fisicosHojePagina;
+
+    document.getElementById(
+        "fisicosOntem"
+    ).innerText = fisicosOntemPagina;
+
+let ranking = {};
+
+operacoes.forEach(function(op){
+
+    let dataOperacao =
+        new Date(op.dataCadastro);
+
+    if(
+        isNaN(dataOperacao) ||
+        dataOperacao < inicioSemana
+    ){
+        return;
+    }
+
+    let responsavel =
+        op.responsavel ||
+        "Não Informado";
+
+    if(!ranking[responsavel]){
+
+       ranking[responsavel] = {
+
+    emitidos: 0,
+
+    cancelados: 0,
+
+    reemitidos: 0,
+
+    paginas: 0
+
+};
+
+    }
+
+    ranking[responsavel].emitidos++;
+
+    op.certificados.forEach(function(cert){
+
+        ranking[responsavel].paginas +=
+
+    Number(
+        cert.paginas
+    ) || 0;
+
+        if(
+            cert.status === "cancelado"
+        ){
+
+            ranking[responsavel]
+                .cancelados++;
+
+        }
+
+        if(
+            cert.status === "substituido"
+        ){
+
+            ranking[responsavel]
+                .reemitidos++;
+
+        }
+
+    });
+
+});
+
+let rankingHtml = "";
+
+let rankingOrdenado =
+    Object.entries(ranking)
+    .sort(function(a,b){
+
+        return (
+            b[1].emitidos -
+            a[1].emitidos
+        );
+
+    });
+
+rankingOrdenado.forEach(function(item){
+
+    let nome = item[0];
+
+    let dados = item[1];
+
+    let percentual =
+        rankingOrdenado[0][1].emitidos > 0
+        ?
+        (
+            dados.emitidos /
+            rankingOrdenado[0][1].emitidos
+        ) * 100
+        :
+        0;
+
+    rankingHtml += `
+
+    <div class="rankingPessoa">
+
+        <h3>${nome}</h3>
+
+        <div class="linhaCompacta">
+
+   <span class="numeroPaginasSemana">
+    ${dados.paginas}
+</span>
+
+    <div class="barraExternaRanking">
+
+        <div
+            class="barraInternaRanking"
+            style="width:${percentual}%">
+        </div>
+
+    </div>
+
+</div>
+
+
+    `;
+
+});
+
+document.getElementById(
+    "rankingSemanal"
+).innerHTML = rankingHtml;
+
+}
+
+function atualizarConsulta(){
+
+    let operacoes = JSON.parse(
+        localStorage.getItem("operacoes")
+    ) || [];
+
+    const lista =
+        document.getElementById(
+            "listaOperacoes"
+        );
+
+    if(!lista){
+        return;
+    }
+
+    lista.innerHTML = "";
+
+    const mensagem =
+    document.getElementById(
+        "mensagemConsulta"
+    );
+
+if(mensagem){
+
+    mensagem.innerHTML =
+
+        "📌 " +
+
+        traduzir(
+            "adicionadosRecentemente"
+        );
+
+}
+
+    operacoes
+        .slice(-10)
+        .reverse()
+        .forEach(function(op,index){
+
+            let htmlCertificados = "";
+
+            console.log(
+    "OPERACAO:",
+    op.os
+);
+
+console.log(
+    "CERTIFICADOS:",
+    op.certificados
+);
+
+            op.certificados.forEach(function(cert){
+
+    htmlCertificados += `
+
+    <div
+        class="certificadoItem
+        ${cert.status === "cancelado"
+            ? "certificadoCancelado"
+            : cert.status === "substituido"
+            ? "certificadoSubstituido"
+            : "certificadoAtivo"}"
+
+        data-tipo="${cert.tipo}"
+
+        data-bl="${cert.bl || ""}">
+
+        <input
+            type="checkbox"
+            class="grupo${index} certificadoCheckbox"
+            data-numero="${cert.numero}">
+
+        ${
+            cert.status === "cancelado"
+                ? "🔴"
+                : cert.status === "substituido"
+                ? "🟡"
+                : "🟢"
+        }
+
+        ${cert.numero} | ${cert.tipo}
+
+        ${
+            cert.status === "cancelado"
+                ? " | CANCELADO"
+                : cert.status === "substituido"
+                ? " | SUBSTITUÍDO"
+                : ""
+        }
+
+        ${
+            cert.substituidoPor
+            ? `<br>
+               <span class="substituidoPor">
+                   Substituído por:
+                   ${cert.substituidoPor}
+               </span>`
+            : ""
+        }
+
+        ${
+            cert.motivo
+            ? `<br>
+               <small>
+                   Motivo:
+                   ${cert.motivo}
+               </small>`
+            : ""
+        }
+
+    </div>
+
+    `;
+
+});
+
+            let certificadosCancelados =
+                op.certificados.filter(
+
+                    cert =>
+                        cert.status ===
+                        "cancelado"
+
+                ).length;
+
+            let iconeStatus = "🟢";
+
+            if(
+                certificadosCancelados ===
+                op.certificados.length
+            ){
+
+                iconeStatus = "🔴";
+
+            }else if(
+
+                certificadosCancelados > 0 ||
+
+                op.certificados.some(
+
+                    cert =>
+                        cert.status ===
+                        "substituido"
+
+                )
+
+            ){
+
+                iconeStatus = "🟡";
+
+            }
+
+            let tiposCertificados = [
+    ...new Set(
+        op.certificados.map(
+            cert => cert.tipo
+        )
+    )
+];
+
+let blsCertificados = [
+    ...new Set(
+        op.certificados.map(
+            cert => cert.bl
+        )
+    )
+];
+
+            lista.innerHTML += `
+
+    <div class="registro">
+
+        <div
+            class="navioTitulo"
+            onclick="toggle('op${index}')">
+
+            ▶ ${iconeStatus} ${op.navio}
+
+            <br>
+
+            <small>
+                ${op.os}
+            </small>
+
+        </div>
+
+        <div
+            id="op${index}"
+            class="detalhesConsulta">
+
+            <div class="infoOperacao">
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("cliente")}
+                    </span>
+
+                    ${op.cliente}
+
+                </div>
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("responsavel")}
+                    </span>
+
+                    ${op.responsavel}
+
+                </div>
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("emissaoEm")}
+                    </span>
+
+                    ${op.emissaoEm}
+
+                </div>
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("ordemServico")}
+                    </span>
+
+                    ${op.os}
+
+                </div>
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("dataEmissao")}
+                    </span>
+
+                    ${op.dataEmissao || "-"}
+
+                </div>
+
+            </div>
+
+            <div class="tituloSecao">
+
+                ${traduzir("certificados")}
+
+            </div>
+
+            <div class="acoesFiltro">
+
+                <select
+                    id="filtroTipoConsulta_${index}"
+                    onchange="filtrarCertificadosConsulta(${index})">
+
+                    <option value="">
+                        ${traduzir("todosTipos")}
+                    </option>
+
+                    ${tiposCertificados.map(tipo => `
+                        <option value="${tipo}">
+                            ${tipo}
+                        </option>
+                    `).join("")}
+
+                </select>
+
+                <select
+                    id="filtroBLConsulta_${index}"
+                    onchange="filtrarCertificadosConsulta(${index})">
+
+                    <option value="">
+                        ${traduzir("todosBLs")}
+                    </option>
+
+                    ${blsCertificados.map(bl => `
+                        <option value="${bl}">
+                            ${bl}
+                        </option>
+                    `).join("")}
+
+                </select>
+
+            </div>
+
+<div class="linhaSelecao">
+
+                        <input
+                            type="checkbox"
+                            onclick="selecionarTodosOperacao(this,'grupo${index}')">
+
+                        <span>
+    ${traduzir("selecionarTodos")}
+</span>
+
+
+                    </div>
+
+                    ${htmlCertificados}
+
+                    <div class="acoes">
+
+                       <button onclick='verPDF(${JSON.stringify(op.pdfSharePoint)})'>
+    📄 ${traduzir("verPDF")}
+</button>
+
+<button onclick='baixarPDF(${JSON.stringify(op.pdfSharePoint)})'>
+    ⬇ ${traduzir("baixarPDF")}
+</button>
+
+<button onclick="cancelarSelecionados()">
+    ❌ ${traduzir("cancelarSelecionados")}
+</button>
+
+                       
+                    </div>
+
+                    <div class="tituloSecao">
+
+                        Histórico
+
+                    </div>
+
+                    ${op.historico.map(item => `
+
+                      <div class="timeline">
+
+    ${
+        item.acao === "Cancelado"
+        ? `🔴 ${traduzir("cancelado")}`
+        : item.acao === "Substituído"
+        ? `🟡 ${traduzir("substituido")}`
+        : `🟢 ${traduzir("emitido")}`
+    }
+
+    <br>
+
+    ${
+        item.certificado
+        ? item.certificado +
+            (
+                item.tipo
+                ? " | " + item.tipo
+                : ""
+            )
+        : ""
+    }
+
+    <br>
+
+    ${item.data}
+
+    ${
+        item.novo
+        ? `<br><br>
+            ${item.certificado}
+            ↓
+            ${item.novo}`
+        : ""
+    }
+
+    ${
+        item.motivo
+        ? `<br><br>
+            ${traduzir("motivo")}:
+            ${item.motivo}`
+        : ""
+    }
+
+</div>
+
+                    `).join("")}
+
+                </div>
+
+            </div>
+
+            `;
+
+        });
+
+}
+
+function pesquisarOperacao(){
+
+    let termo =
+        document.getElementById(
+            "campoPesquisa"
+        ).value
+        .trim()
+        .toUpperCase();
+
+    let tipoPesquisa =
+        document.getElementById(
+            "tipoPesquisa"
+        ).value;
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    let resultado = [];
+
+    switch(tipoPesquisa){
+
+        case "Navio":
+
+            resultado =
+                operacoes.filter(
+
+                    op =>
+
+                        (op.navio || "")
+                        .toUpperCase()
+                        .includes(termo)
+
+                );
+
+            break;
+
+        case "Ordem de Serviço":
+
+            resultado =
+                operacoes.filter(
+
+                    op =>
+
+                        (op.os || "")
+                        .toUpperCase()
+                        .includes(termo)
+
+                );
+
+            break;
+
+        case "Papel de Segurança":
+
+            resultado =
+                operacoes.filter(
+
+                    op =>
+
+                        op.certificados.some(
+
+                            cert =>
+
+                                (cert.numero || "")
+                                .toUpperCase()
+                                .includes(termo)
+
+                        )
+
+                );
+
+            break;
+
+        case "Certificado Eletrônico":
+
+            resultado =
+                operacoes.filter(
+
+                    op =>
+
+                        op.modalidade ===
+                        "eletronico"
+
+                );
+
+            break;
+
+        default:
+
+            resultado =
+                operacoes.filter(
+
+                    op =>
+
+                        (op.navio || "")
+                            .toUpperCase()
+                            .includes(termo)
+
+                        ||
+
+                        (op.os || "")
+                            .toUpperCase()
+                            .includes(termo)
+
+                        ||
+
+                        op.certificados.some(
+
+                            cert =>
+
+                                (cert.numero || "")
+                                    .toUpperCase()
+                                    .includes(termo)
+
+                        )
+
+                );
+
+            break;
+
+    }
+
+    const lista =
+        document.getElementById(
+            "listaOperacoes"
+        );
+
+    const titulo =
+        document.getElementById(
+            "tituloResultados"
+        );
+
+    if(!lista){
+        return;
+    }
+
+    lista.innerHTML = "";
+
+if(resultado.length === 0){
+
+    titulo.style.display =
+        "block";
+
+    lista.innerHTML =
+        `<p>${traduzir("nenhumResultado")}</p>`;
+
+    return;
+
+}
+
+titulo.style.display =
+    "block";
+
+const mensagem =
+document.getElementById(
+    "mensagemConsulta"
+);
+
+if(mensagem){
+
+    mensagem.innerHTML =
+
+        traduzir(
+            "exibindoResultados"
+        )
+
+        +
+
+        " "
+
+        +
+
+        resultado.length;
+
+}
+
+    resultado.forEach(function(op,index){
+
+        let htmlCertificados = "";
+
+        op.certificados.forEach(function(cert){
+
+            let tiposCertificados = [
+
+    ...new Set(
+
+        op.certificados.map(
+            cert => cert.tipo
+        )
+
+    )
+
+];
+
+let blsCertificados = [
+
+    ...new Set(
+
+        op.certificados
+            .map(cert => cert.bl)
+            .filter(bl => bl)
+
+    )
+
+];
+
+            htmlCertificados += `
+
+            <div
+    class="certificadoItem
+    ${cert.status === "cancelado"
+        ? "certificadoCancelado"
+        : cert.status === "substituido"
+        ? "certificadoSubstituido"
+        : "certificadoAtivo"}"
+
+    data-tipo="${cert.tipo}"
+
+    data-bl="${cert.bl || ""}">
+          
+                <input
+                    type="checkbox"
+                    class="grupoPesquisa${index} certificadoCheckbox"
+                    data-numero="${cert.numero}">
+
+                ${
+                    cert.status === "cancelado"
+                        ? "🔴"
+                        : cert.status === "substituido"
+                        ? "🟡"
+                        : "🟢"
+                }
+
+                ${cert.numero} | ${cert.tipo}
+
+                ${
+                    cert.status === "cancelado"
+                        ? " | CANCELADO"
+                        : cert.status === "substituido"
+                        ? " | SUBSTITUÍDO"
+                        : ""
+                }
+
+                ${
+                    cert.substituidoPor
+                    ? `<br>
+                       <span class="substituidoPor">
+                           Substituído por:
+                           ${cert.substituidoPor}
+                       </span>`
+                    : ""
+                }
+
+                ${
+                    cert.motivo
+                    ? `<br>
+                       <small>
+                           Motivo:
+                           ${cert.motivo}
+                       </small>`
+                    : ""
+                }
+
+            </div>
+
+            `;
+
+            setTimeout(function(){
+
+    let filtroTipo =
+        document.getElementById(
+            `filtroTipoConsulta_${index}`
+        );
+
+    let filtroBL =
+        document.getElementById(
+            `filtroBLConsulta_${index}`
+        );
+
+    if(filtroTipo){
+
+        filtroTipo.innerHTML =
+            '<option value="">Todos os Tipos</option>';
+
+        tiposCertificados.forEach(function(tipo){
+
+            filtroTipo.innerHTML +=
+                `<option value="${tipo}">
+                    ${tipo}
+                </option>`;
+
+        });
+
+    }
+
+    if(filtroBL){
+
+        filtroBL.innerHTML =
+            '<option value="">Todos os BLs</option>';
+
+        blsCertificados.forEach(function(bl){
+
+            filtroBL.innerHTML +=
+                `<option value="${bl}">
+                    ${bl}
+                </option>`;
+
+        });
+
+    }
+
+},0);
+
+
+        });
+
+        let certificadosCancelados =
+            op.certificados.filter(
+
+                cert =>
+                    cert.status ===
+                    "cancelado"
+
+            ).length;
+
+        let iconeStatus = "🟢";
+
+        if(
+            certificadosCancelados ===
+            op.certificados.length
+        ){
+
+            iconeStatus = "🔴";
+
+        }
+        else if(
+
+            certificadosCancelados > 0 ||
+
+            op.certificados.some(
+
+                cert =>
+                    cert.status ===
+                    "substituido"
+
+            )
+
+        ){
+
+            iconeStatus = "🟡";
+
+        }
+
+        let tipos = [
+
+    ...new Set(
+
+        op.certificados.map(
+            cert => cert.tipo
+        )
+
+    )
+
+];
+
+let bls = [
+
+    ...new Set(
+
+        op.certificados.map(
+            cert => cert.bl
+        )
+
+    )
+
+];
+
+        lista.innerHTML += `
+
+    <div class="registro">
+
+        <div
+            class="navioTitulo"
+            onclick="toggle('pesquisa${index}')">
+
+            ▶ ${iconeStatus}
+
+            ${op.navio}
+
+            <br>
+
+            <small>
+                ${op.os}
+            </small>
+
+        </div>
+
+        <div
+            id="pesquisa${index}"
+            class="detalhesConsulta">
+
+            <div class="infoOperacao">
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("cliente")}
+                    </span>
+
+                    ${op.cliente || "-"}
+
+                </div>
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("responsavel")}
+                    </span>
+
+                    ${op.responsavel || "-"}
+
+                </div>
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("emissaoEm")}
+                    </span>
+
+                    ${op.emissaoEm || "-"}
+
+                </div>
+
+                <div class="infoCard">
+
+                    <span>
+                        ${traduzir("ordemServico")}
+                    </span>
+
+                    ${op.os || "-"}
+
+                </div>
+
+            </div>
+
+            <div class="tituloSecao">
+
+                ${traduzir("certificados")}
+
+            </div>
+
+            <div class="acoesFiltro">
+
+                <select
+                    id="filtroTipoConsulta_${index}"
+                    onchange="filtrarCertificadosConsulta(${index})">
+
+                    <option value="">
+                        ${traduzir("todosTipos")}
+                    </option>
+
+                </select>
+
+                <select
+                    id="filtroBLConsulta_${index}"
+                    onchange="filtrarCertificadosConsulta(${index})">
+
+                    <option value="">
+                        ${traduzir("todosBLs")}
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="linhaSelecao">
+
+                <input
+                    type="checkbox"
+                    onclick="selecionarTodosOperacao(this,'grupoPesquisa${index}')">
+
+                <span>
+
+                    ${traduzir("selecionarTodos")}
+
+                </span>
+
+            </div>
+
+            ${htmlCertificados}
+
+            <div class="acoes">
+
+                <button onclick="visualizarPDF()">
+                    📄 ${traduzir("verPDF")}
+                </button>
+
+                <button onclick="baixarPDF()">
+                    ⬇ ${traduzir("baixarPDF")}
+                </button>
+
+                <button onclick="cancelarSelecionados()">
+                    ❌ ${traduzir("cancelarSelecionados")}
+                </button>
+
+            </div>
+
+            <div class="tituloSecao">
+
+                ${traduzir("historico")}
+
+            </div>
+
+
+                ${op.historico.map(item => `
+
+                    <div class="timeline">
+
+                        ${
+                            item.acao === "Cancelado"
+                            ? "🔴 Cancelado"
+                            : item.acao === "Substituído"
+                            ? "🟡 Substituído"
+                            : "🟢 Emitido"
+                        }
+
+                        <br>
+
+                        ${
+                            item.certificado
+                            ? item.certificado +
+                              (
+                                item.tipo
+                                    ? " | " + item.tipo
+                                    : ""
+                              )
+                            : ""
+                        }
+
+                        <br>
+
+                        ${item.data}
+
+                        ${
+                            item.novo
+                            ? `<br><br>
+                               ${item.certificado}
+                               ↓
+                               ${item.novo}`
+                            : ""
+                        }
+
+                        ${
+                            item.motivo
+                            ? `<br><br>
+                               Motivo:
+                               ${item.motivo}`
+                            : ""
+                        }
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function filtrarCertificadosConsulta(index){
+
+    let tipo = document.getElementById(
+        `filtroTipoConsulta_${index}`
+    ).value;
+
+    let bl = document.getElementById(
+        `filtroBLConsulta_${index}`
+    ).value;
+
+    document
+        .querySelectorAll(
+            `#op${index} .certificadoItem`
+        )
+        .forEach(function(item){
+
+            let mostrar = true;
+
+            if(
+                tipo &&
+                item.dataset.tipo !== tipo
+            ){
+                mostrar = false;
+            }
+
+            if(
+                bl &&
+                item.dataset.bl !== bl
+            ){
+                mostrar = false;
+            }
+
+            item.style.display =
+                mostrar
+                    ? "block"
+                    : "none";
+
+        });
+
+}
+
+function limparPesquisa(){
+
+    document.getElementById(
+        "campoPesquisa"
+    ).value = "";
+
+    const titulo =
+        document.getElementById(
+            "tituloResultados"
+        );
+
+    if(titulo){
+
+        titulo.style.display =
+            "none";
+
+    }
+
+    atualizarConsulta();
+
+}
+
+/* -------------------------------------
+   SELECIONAR TODOS DA OPERAÇÃO
+------------------------------------- */
+
+function selecionarTodosOperacao(caixa, classe){
+
+    const itens =
+        document.querySelectorAll(
+            "." + classe
+        );
+
+    itens.forEach(function(item){
+
+        item.checked =
+            caixa.checked;
+
+        if(
+            typeof controlarSelecaoCertificado ===
+            "function"
+        ){
+
+            controlarSelecaoCertificado(
+                item
+            );
+
+        }
+
+    });
+
+}
+
+/* -------------------------------------
+   ADICIONAR LINHA DE CERTIFICADO
+   (UTILIZADA PELO OCR)
+------------------------------------- */
+
+function adicionarCertificado(){
+
+    const lista =
+        document.getElementById(
+            "listaCertificados"
+        );
+
+    if(!lista){
+        return;
+    }
+
+    lista.innerHTML += `
+
+    <div class="certificadoLinha">
+
+        <input
+            type="text"
+            class="numeroCertificado"
+            placeholder="Número do Certificado"
+            readonly>
+
+        <input
+            type="text"
+            class="tipoCertificadoLinha"
+            placeholder="Tipo do Certificado"
+            readonly>
+
+        <input
+            type="number"
+            class="quantidadeCertificado"
+            placeholder="Quantidade"
+            readonly>
+
+        <input
+            type="number"
+            class="paginasCertificado"
+            placeholder="Páginas"
+            readonly>
+
+        <input
+            type="text"
+            class="blCertificado"
+            placeholder="BL / Mate's Receipt"
+            readonly>
+
+    </div>
+
+    `;
+
+}
+
+let operacaoSelecionada = null;
+
+const MOTIVOS_OPERACIONAIS = [
+
+    "Cliente pediu",
+
+    "Erro de execução",
+
+    "Problema na impressão"
+];
+
+let certificadosSelecionados = [];
+
+function substituirCertificado(){
+
+    const selecionados =
+        document.querySelectorAll(
+            ".certificadoCheckbox:checked, .certificadoSelecionado:checked"
+        );
+
+    if(selecionados.length === 0){
+
+        alert(
+            "⚠ Selecione pelo menos um certificado."
+        );
+
+        return;
+
+    }
+
+    certificadosAtuaisSubstituicao = [];
+
+    certificadosParaSubstituir =
+        [...selecionados].map(
+            item => item.dataset.numero
+        );
+
+    selecionados.forEach(function(item){
+
+        certificadosAtuaisSubstituicao.push({
+
+            numero:
+                item.dataset.numero,
+
+            tipo:
+                item.dataset.tipo,
+
+            bl:
+                item.dataset.bl,
+
+            quantidade:
+                item.dataset.quantidade,
+
+            paginas:
+                item.dataset.paginas
+
+        });
+
+    });
+
+    abrirModalMotivoSubstituicao();
+
+}
+
+function adicionarCertificadosExistente(){
+
+    const painelAdicionar =
+        document.getElementById(
+            "painelAdicionarCertificado"
+        );
+
+    const painelSubstituir =
+        document.getElementById(
+            "painelSubstituirCertificado"
+        );
+
+    if(painelAdicionar){
+
+        painelAdicionar.style.display =
+            "block";
+
+    }
+
+    if(painelSubstituir){
+
+        painelSubstituir.style.display =
+            "none";
+
+    }
+
+    const numero =
+        document.getElementById(
+            "novoCertNumero"
+        );
+
+    const tipo =
+        document.getElementById(
+            "novoCertTipo"
+        );
+
+    const bl =
+        document.getElementById(
+            "novoCertBL"
+        );
+
+    if(numero){
+        numero.value = "";
+    }
+
+    if(tipo){
+        tipo.value = "";
+    }
+
+    if(bl){
+        bl.value = "";
+    }
+
+}
+
+function confirmarAdicionarCertificado(){
+
+    let numero =
+        document.getElementById(
+            "novoCertNumero"
+        ).value.trim();
+
+    let tipo =
+        document.getElementById(
+            "novoCertTipo"
+        ).value.trim();
+
+    let bl =
+        document.getElementById(
+            "novoCertBL"
+        ).value.trim();
+
+    if(
+        numero === "" ||
+        tipo === "" ||
+        bl === ""
+    ){
+
+        alert(
+            "⚠ Preencha Número, Tipo e BL."
+        );
+
+        return;
+
+    }
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    let operacao =
+        operacoes.find(
+
+            item =>
+
+                item.os ===
+                operacaoSelecionada
+
+        );
+
+    if(!operacao){
+
+        alert(
+            "⚠ Operação não encontrada."
+        );
+
+        return;
+
+    }
+
+    let existe =
+        operacao.certificados.find(
+
+            cert =>
+
+                cert.numero === numero &&
+
+                cert.bl === bl
+
+        );
+
+    if(existe){
+
+        alert(
+            "⚠ Certificado já registrado."
+        );
+
+        return;
+
+    }
+
+    operacao.certificados.push({
+
+        numero:
+            numero,
+
+        tipo:
+            tipo,
+
+        bl:
+            bl,
+
+        quantidade: 1,
+
+        paginas: 1,
+
+        status:
+            "ativo"
+
+    });
+
+    if(!operacao.historico){
+
+        operacao.historico = [];
+
+    }
+
+    operacao.historico.push({
+
+        data:
+            new Date()
+            .toLocaleString(),
+
+        acao:
+            "Certificado Adicionado",
+
+        certificado:
+            numero,
+
+        tipo:
+            tipo
+
+    });
+
+    localStorage.setItem(
+
+        "operacoes",
+
+        JSON.stringify(
+            operacoes
+
+        )
+
+    );
+
+    atualizarConsulta();
+
+    atualizarDashboard();
+
+    fecharModalOS();
+
+    alert(
+        "✅ Certificado adicionado à operação."
+    );
+
+}
+
+function confirmarSubstituicao(){
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    let operacao =
+        operacoes.find(
+            item =>
+
+                item.os ===
+                operacaoSelecionada
+        );
+
+    if(!operacao){
+
+        alert(
+            "⚠ Operação não encontrada."
+        );
+
+        return;
+
+    }
+
+    if(
+        !certificadosNovosSubstituicao
+        ||
+        certificadosNovosSubstituicao.length === 0
+    ){
+
+        alert(
+            "⚠ Nenhum certificado novo foi carregado."
+        );
+
+        return;
+
+    }
+
+    operacao.certificados.forEach(function(cert){
+
+        if(
+
+            certificadosParaSubstituir.includes(
+                cert.numero
+            )
+
+        ){
+
+            cert.status =
+                "substituido";
+
+            cert.dataSubstituicao =
+                new Date()
+                    .toISOString();
+
+        }
+
+    });
+
+    certificadosNovosSubstituicao.forEach(function(certNovo){
+
+        operacao.certificados.push({
+
+            numero:
+                certNovo.numero,
+
+            tipo:
+                certNovo.tipo,
+
+            bl:
+                certNovo.bl,
+
+            quantidade:
+                Number(
+                    certNovo.quantidade
+                ) || 1,
+
+            paginas:
+                Number(
+                    certNovo.paginas
+                ) || 1,
+
+            status:
+                "ativo",
+
+            substitui:
+                certificadosParaSubstituir.join(", ")
+
+        });
+
+    });
+
+    if(!operacao.historico){
+
+        operacao.historico = [];
+
+    }
+
+    operacao.historico.push({
+
+        dataEvento:
+            new Date()
+                .toISOString(),
+
+        data:
+            new Date()
+                .toLocaleString(),
+
+        acao:
+            "Substituição",
+
+        certificadosAntigos:
+            [...certificadosParaSubstituir],
+
+        certificadosNovos:
+            certificadosNovosSubstituicao.map(
+                cert => cert.numero
+            ),
+
+        motivo:
+            motivoSubstituicaoSelecionado
+
+    });
+
+    localStorage.setItem(
+
+        "operacoes",
+
+        JSON.stringify(
+            operacoes
+        )
+
+    );
+
+    atualizarConsulta();
+
+    atualizarDashboard();
+
+     
+
+    mostrar(
+        "consulta"
+    );
+
+    alert(
+        "✅ Substituição realizada com sucesso."
+    );
+
+}
+
+function fecharModalSubstituicao(){
+
+    const modal =
+        document.getElementById(
+            "modalSubstituicao"
+        );
+
+    if(!modal){
+        return;
+    }
+
+    modal.classList.add(
+        "hidden"
+    );
+
+}
+
+function buscarSubstituicao(){
+
+    let os =
+        document.getElementById(
+            "osSubstituicao"
+        ).value.trim();
+
+    let certificado =
+        document.getElementById(
+            "certificadoSubstituicao"
+        ).value.trim();
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    let operacaoEncontrada = null;
+
+    if(os !== ""){
+
+        operacaoEncontrada =
+            operacoes.find(
+
+                op =>
+                    op.os === os
+
+            );
+
+    }else if(certificado !== ""){
+
+        operacaoEncontrada =
+            operacoes.find(
+
+                op =>
+
+                    op.certificados.some(
+
+                        cert =>
+                            cert.numero ===
+                            certificado
+
+                    )
+
+            );
+
+    }
+
+    if(!operacaoEncontrada){
+
+        alert(
+            "⚠ Nenhuma operação encontrada."
+        );
+
+        return;
+
+    }
+
+    operacaoSelecionada =
+        operacaoEncontrada.os;
+
+    document.getElementById(
+        "resultadoSubstituicao"
+    ).style.display =
+        "block";
+
+    document.getElementById(
+    "dadosOperacaoSubstituicao"
+).innerHTML = `
+
+    <div class="dadosGrid">
+
+        <div class="infoCard">
+
+            <span>
+                ${traduzir("os")}
+            </span>
+
+            ${operacaoEncontrada.os || "-"}
+
+        </div>
+
+        <div class="infoCard">
+
+            <span>
+                ${traduzir("navio")}
+            </span>
+
+            ${operacaoEncontrada.navio || "-"}
+
+        </div>
+
+        <div class="infoCard">
+
+            <span>
+                ${traduzir("cliente")}
+            </span>
+
+            ${operacaoEncontrada.cliente || "-"}
+
+        </div>
+
+        <div class="infoCard">
+
+            <span>
+                ${traduzir("responsavel")}
+            </span>
+
+            ${operacaoEncontrada.responsavel || "-"}
+
+        </div>
+
+        <div class="infoCard">
+
+            <span>
+                ${traduzir("tipo")}
+            </span>
+
+            ${operacaoEncontrada.modalidade || "-"}
+
+        </div>
+
+    </div>
+
+`;
+
+    let filtroTipo =
+        document.getElementById(
+            "filtroTipoSubstituicao"
+        );
+
+    filtroTipo.innerHTML =
+        '<option value="">Todos</option>';
+
+    let tipos = [
+
+        ...new Set(
+
+            operacaoEncontrada.certificados.map(
+
+                cert => cert.tipo
+
+            )
+
+        )
+
+    ];
+
+    tipos.forEach(function(tipo){
+
+        filtroTipo.innerHTML += `
+
+            <option value="${tipo}">
+                ${tipo}
+            </option>
+
+        `;
+
+    });
+
+    let filtroBL =
+        document.getElementById(
+            "filtroBLSubstituicao"
+        );
+
+    filtroBL.innerHTML =
+        '<option value="">Todos</option>';
+
+    let bls = [
+
+        ...new Set(
+
+            operacaoEncontrada.certificados.map(
+
+                cert => cert.bl
+
+            )
+
+        )
+
+    ];
+
+    bls.forEach(function(bl){
+
+        if(bl){
+
+            filtroBL.innerHTML += `
+
+                <option value="${bl}">
+                    ${bl}
+                </option>
+
+            `;
+
+        }
+
+    });
+
+    let areaCertificados =
+        document.getElementById(
+            "certificadosAtivos"
+        );
+
+    areaCertificados.innerHTML = "";
+
+    let ativos =
+        operacaoEncontrada.certificados.filter(
+
+            cert =>
+                cert.status === "ativo"
+
+        );
+
+    if(ativos.length === 0){
+
+        areaCertificados.innerHTML =
+
+            "<p>Nenhum certificado ativo encontrado.</p>";
+
+        return;
+
+    }
+
+    ativos.forEach(function(cert){
+
+        let marcado =
+
+            certificadosSelecionados.includes(
+                cert.numero
+            )
+
+            ? "checked"
+
+            : "";
+
+        areaCertificados.innerHTML += `
+
+        <div
+            class="certificadoItem"
+            data-tipo="${cert.tipo}"
+            data-bl="${cert.bl || ''}">
+
+            <label class="cardCertificado">
+
+               <input
+    type="checkbox"
+    class="certificadoSelecionado"
+
+    data-numero="${cert.numero}"
+
+    data-tipo="${cert.tipo}"
+
+    data-bl="${cert.bl || ""}"
+
+    data-quantidade="${cert.quantidade || 1}"
+
+    data-paginas="${cert.paginas || 1}"
+
+    value="${cert.numero}"
+
+    ${marcado}
+
+    onchange="controlarSelecaoCertificado(this)">
+
+                <div class="conteudoCertificado">
+
+                    <div class="tituloCertificado">
+
+                        ${cert.tipo}
+
+                    </div>
+
+                    <div class="infoCertificado">
+
+                        <strong>Certificado:</strong>
+
+                        ${cert.numero}
+
+                    </div>
+
+                    <div class="infoCertificado">
+
+                        <strong>BL / Mate's:</strong>
+
+                        ${cert.bl || "-"}
+
+                    </div>
+
+                    <div class="infoCertificado">
+
+                        <strong>Quantidade:</strong>
+
+                        ${cert.quantidade || 1}
+
+                    </div>
+
+                    <div class="infoCertificado">
+
+                        <strong>Páginas:</strong>
+
+                        ${cert.paginas || 1}
+
+                    </div>
+
+                    <div class="infoCertificado">
+
+                        <strong>Status:</strong>
+
+                        Ativo
+
+                    </div>
+
+                </div>
+
+            </label>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function obterCertificadoSelecionado(){
+
+    if(
+        certificadosSelecionados.length === 0
+    ){
+
+        return null;
+
+    }
+
+    return certificadosSelecionados[0];
+
+}
+
+function mostrarUploadSubstituicao(){
+
+    document.getElementById(
+        "blocoNovoPDF"
+    ).style.display = "block";
+
+}
+
+function aplicarFiltrosSubstituicao(){
+
+    const filtroTipo =
+        document.getElementById(
+            "filtroTipoSubstituicao"
+        );
+
+    const filtroBL =
+        document.getElementById(
+            "filtroBLSubstituicao"
+        );
+
+    if(
+        !filtroTipo ||
+        !filtroBL
+    ){
+        return;
+    }
+
+    let tipoSelecionado =
+        filtroTipo.value;
+
+    let blSelecionado =
+        filtroBL.value;
+
+    let certificados =
+        document.querySelectorAll(
+            ".certificadoItem"
+        );
+
+    certificados.forEach(function(item){
+
+        let tipo =
+            item.dataset.tipo || "";
+
+        let bl =
+            item.dataset.bl || "";
+
+        let mostrar = true;
+
+        if(
+            tipoSelecionado !== "" &&
+            tipo !== tipoSelecionado
+        ){
+
+            mostrar = false;
+
+        }
+
+        if(
+            blSelecionado !== "" &&
+            bl !== blSelecionado
+        ){
+
+            mostrar = false;
+
+        }
+
+        item.style.display =
+            mostrar
+                ? "block"
+                : "none";
+
+    });
+
+}
+
+function controlarSelecaoCertificado(checkbox){
+
+    let numero =
+        checkbox.value;
+
+    if(checkbox.checked){
+
+        if(
+            !certificadosSelecionados.includes(
+                numero
+            )
+        ){
+
+            certificadosSelecionados.push(
+                numero
+            );
+
+        }
+
+    }else{
+
+        certificadosSelecionados =
+            certificadosSelecionados.filter(
+
+                item =>
+                    item !== numero
+
+            );
+
+    }
+
+    const contador =
+        document.getElementById(
+            "contadorSelecionados"
+        );
+
+    if(contador){
+
+        contador.innerHTML =
+
+            "Selecionados: " +
+
+            certificadosSelecionados.length;
+
+    }
+
+    const botao =
+        document.getElementById(
+            "btnPrepararSubstituicao"
+        );
+
+    if(botao){
+
+        botao.style.display =
+
+            certificadosSelecionados.length > 0
+
+                ? "inline-block"
+
+                : "none";
+
+    }
+
+}
+
+/* ===========================
+   CANCELAMENTO
+=========================== */
+
+function abrirMotivoCancelamento(callback){
+
+    callbackCancelamento =
+        callback;
+
+    let select =
+        document.getElementById(
+            "motivoSelecionado"
+        );
+
+    if(!select){
+        return;
+    }
+
+    select.innerHTML = "";
+
+    MOTIVOS_OPERACIONAIS.forEach(
+        function(motivo){
+
+            select.innerHTML += `
+                <option value="${motivo}">
+                    ${traduzir(motivo)}
+                </option>
+            `;
+
+        }
+    );
+
+    document.getElementById(
+        "modalMotivo"
+    ).style.display =
+        "flex";
+
+}
+
+function confirmarMotivoCancelamento(){
+
+    let motivo =
+        document.getElementById(
+            "motivoSelecionado"
+        ).value;
+
+    document.getElementById(
+        "modalMotivo"
+    ).style.display =
+        "none";
+
+    if(callbackCancelamento){
+
+        callbackCancelamento(
+            motivo
+        );
+
+    }
+
+}
+
+function abrirModalLeitura(){
+
+    document.getElementById(
+        "modalLeituraCertificados"
+    ).style.display = "flex";
+
+}
+
+function fecharModalLeitura(){
+
+    document.getElementById(
+        "modalLeituraCertificados"
+    ).style.display = "none";
+
+}
+
+/* ===========================
+   SUBSTITUIÇÃO
+=========================== */
+
+function abrirModalMotivoSubstituicao(){
+
+    console.log("MODAL CHAMADO");
+
+    document.getElementById(
+        "modalMotivoSubstituicao"
+    ).style.display =
+        "flex";
+
+}
+
+function fecharModalMotivoSubstituicao(){
+
+    document.getElementById(
+        "modalMotivoSubstituicao"
+    ).style.display =
+        "none";
+
+}
+
+function confirmarMotivoSubstituicao(){
+
+    motivoSubstituicaoSelecionado =
+
+        document.getElementById(
+            "motivoSubstituicao"
+        ).value;
+
+    if(!motivoSubstituicaoSelecionado){
+
+        alert(
+            "⚠ Selecione um motivo."
+        );
+
+        return;
+
+    }
+
+    fecharModalMotivoSubstituicao();
+
+    document
+        .getElementById(
+            "arquivoSubstituicao"
+        )
+        .value = "";
+
+    document
+        .getElementById(
+            "arquivoSubstituicao"
+        )
+        .click();
+
+}
+
+async function lerPDFSubstituicao(event){
+
+    abrirModalLeitura();
+
+    const arquivo =
+        event.target.files[0];
+
+    if(!arquivo){
+        return;
+    }
+
+    const arrayBuffer =
+        await arquivo.arrayBuffer();
+
+    const pdf =
+        await pdfjsLib.getDocument({
+            data: arrayBuffer
+        }).promise;
+
+    let textoCompleto = "";
+
+    
+    for(
+        let pagina = 1;
+        pagina <= pdf.numPages;
+        pagina++
+    ){
+
+        const page =
+            await pdf.getPage(
+                pagina
+            );
+
+        const content =
+            await page.getTextContent();
+
+        const textoPagina =
+            content.items
+                .map(
+                    item => item.str
+                )
+                .join(" ");
+
+        textoCompleto +=
+            "\n\n=== PAGINA " +
+            pagina +
+            " ===\n\n" +
+            textoPagina;
+
+    }
+
+    /* ==========================
+       NÚMERO DO CERTIFICADO
+    ========================== */
+
+    let numeroCertificado =
+        textoCompleto.match(
+            /BRCGH\d+/i
+        );
+
+    if(!numeroCertificado){
+
+        numeroCertificado =
+            textoCompleto.match(
+                /P\s*\d{6,}/i
+            );
+
+    }
+
+    let numeroBase =
+
+        numeroCertificado
+
+            ? numeroCertificado[0]
+                .replace(/\s+/g,"")
+
+            : "-";
+
+    /* ==========================
+       CERTIFICADOS ENCONTRADOS
+    ========================== */
+
+    certificadosNovosSubstituicao = [];
+
+    let candidatos = [];
+
+    textoCompleto
+        .split(/[\n\r]+|\.\s+/)
+        .forEach(function(texto){
+
+            texto =
+                texto
+                    .replace(/\s+/g," ")
+                    .trim();
+
+           if(
+
+    texto
+        .toUpperCase()
+        .includes(
+            "CERTIFICATE"
+        )
+
+    &&
+
+    !texto
+        .toUpperCase()
+        .includes(
+            "THIS CERTIFICATE"
+        )
+
+    &&
+
+    texto
+        .trim()
+        .toUpperCase()
+
+        !==
+
+        "CERTIFICATE"
+
+    &&
+
+    texto.length > 10
+
+){
+
+                candidatos.push(
+                    texto
+                );
+
+            }
+
+        });
+
+    candidatos =
+        [...new Set(
+            candidatos
+        )];
+
+    let certificadosUnicos = [];
+
+candidatos.forEach(function(certificado){
+
+    let tituloLimpo = "-";
+
+    let encontrado =
+
+        certificado.match(
+            /([A-Z\s]+CERTIFICATE(?:\s+OF\s+[A-Z\s]+)?)/i
+        );
+
+   if(encontrado){
+
+    tituloLimpo =
+
+        encontrado[1]
+
+            .replace(/\s+/g," ")
+
+            .trim();
+
+    let partes =
+
+        tituloLimpo.match(
+            /(.*?CERTIFICATE(?:\s+OF\s+[A-Z]+)?)/i
+        );
+
+    if(partes){
+
+        tituloLimpo =
+            partes[1]
+                .replace(/\s+/g," ")
+                .trim();
+
+    }
+
+    }
+    else{
+
+        tituloLimpo =
+            certificado
+                .replace(/\s+/g," ")
+                .trim();
+
+    }
+
+        let jaExiste =
+
+        certificadosUnicos.find(
+            item =>
+
+                item
+                    .toUpperCase()
+
+                    ===
+
+                tituloLimpo
+                    .toUpperCase()
+        );
+
+        if(
+
+    !jaExiste
+
+    &&
+
+    tituloLimpo
+        .trim()
+        .toUpperCase()
+
+        !==
+
+    "CERTIFICATE"
+
+){
+
+    certificadosUnicos.push(
+        tituloLimpo
+    );
+
+}
+
+    certificadosUnicos =
+    certificadosUnicos.filter(
+        item =>
+
+            item
+                .trim()
+                .toUpperCase()
+
+                !==
+
+            "CERTIFICATE"
+    );
+
+});
+
+
+
+let bl =
+
+    // BILL OF LADING - PDF DIGITAL
+    textoCompleto.match(
+        /BILL\s+OF\s+LADING(?:\s+NO\.)?\s+([\d\sA-Z]+DATED\s+[A-Z]+\s+\d+(?:ST|ND|RD|TH),\s+\d{4})/i
+    );
+
+if (!bl) {
+
+    // BILL OF LADING - SCAN / OCR
+    let linhaBL = textoCompleto
+        .split('\n')
+        .find(linha =>
+            /BILL\s+OF\s+LADING/i.test(linha)
+        );
+
+    if (linhaBL) {
+        bl = [linhaBL.trim()];
+    }
+
+}
+
+if (!bl) {
+
+    // MATE'S RECEIPT - PDF DIGITAL
+    bl =
+        textoCompleto.match(
+            /MATE'?S\s+RECEIPT(?:\s+NO\.)?\s+(\d+\s+DATED\s+[A-Z]+\s+\d+(?:ST|ND|RD|TH),\s+\d{4})/i
+        );
+
+}
+
+if (!bl) {
+
+    // MATE'S RECEIPT - SCAN / OCR
+    let linhas = textoCompleto.split('\n');
+
+    let indiceMate = linhas.findIndex(linha =>
+        /MATE'?S\s+RECEIPT/i.test(linha)
+    );
+
+    if (indiceMate >= 0) {
+
+        let resultado = linhas[indiceMate];
+
+        if (
+            linhas[indiceMate + 1] &&
+            /DATED|\d{4}/i.test(linhas[indiceMate + 1])
+        ) {
+            resultado += ' ' + linhas[indiceMate + 1];
+        }
+
+        bl = [
+            resultado
+                .replace(/\s+/g, ' ')
+                .trim()
+        ];
+    }
+
+}
+
+if (bl) {
+
+    bl[0] = bl[0]
+        .replace(/\s+/g, ' ')
+        .trim();
+
+}
+
+let quantidade =
+    textoCompleto.match(
+        /(\d{1,3}(?:,\d{3})*\.\d{3})\s*MT/i
+    );
+
+certificadosUnicos.forEach(function(certificado){
+
+    certificadosNovosSubstituicao.push({
+
+        numero:
+            numeroBase,
+
+        tipo:
+            certificado,
+
+        quantidade:
+
+            quantidade
+                ? quantidade[1]
+                : "-",
+
+        bl:
+
+            bl
+                ? bl[0]
+                    .replace(/\s+/g, " ")
+                    .trim()
+                : "-",
+
+        paginas:
+            1
+
+    });
+
+});
+
+    document.getElementById(
+        "resultadoSubstituicao"
+    ).style.display =
+        "block";
+
+    document.getElementById(
+        "comparacaoSubstituicao"
+    ).style.display =
+        "block";
+
+    /* ==========================
+       CERTIFICADOS ATUAIS
+    ========================== */
+
+    let htmlAtual = "";
+
+    certificadosAtuaisSubstituicao.forEach(function(cert){
+
+       htmlAtual += `
+
+    <div class="cardComparacaoCertificado">
+
+        <div class="cardComparacaoTitulo">
+
+            ${cert.tipo}
+
+        </div>
+
+        <div class="cardComparacaoLinha">
+
+       <span class="cardComparacaoLabel">
+    Número
+</span>
+
+            <span class="cardComparacaoValor">
+
+                ${cert.numero}
+
+            </span>
+
+        </div>
+
+        <div class="cardComparacaoLinha">
+<span
+    class="cardComparacaoLabel"
+    data-traducao="blMates">
+
+    BL / Mate's
+
+</span>
+
+            <span class="cardComparacaoValor">
+
+                ${cert.bl}
+
+            </span>
+
+        </div>
+
+        <div class="cardComparacaoLinha">
+
+          <span
+    class="cardComparacaoLabel"
+    data-traducao="quantidade">
+
+    Quantidade
+
+</span>
+
+            <span class="cardComparacaoValor">
+
+                ${cert.quantidade}
+
+            </span>
+
+        </div>
+
+        <div class="cardComparacaoLinha">
+
+        <span
+    class="cardComparacaoLabel"
+    data-traducao="paginas">
+
+    Páginas
+
+</span>
+
+            <span class="cardComparacaoValor">
+
+                ${cert.paginas}
+
+            </span>
+
+        </div>
+
+    </div>
+
+`;
+
+    });
+
+    document.getElementById(
+        "certificadoAtualComparacao"
+    ).innerHTML =
+        htmlAtual;
+
+    /* ==========================
+       CERTIFICADOS NOVOS
+    ========================== */
+
+    let htmlNovo = "";
+
+    certificadosNovosSubstituicao.forEach(function(cert){
+
+    htmlNovo += `
+
+        <div class="cardComparacaoCertificado">
+
+            <div class="cardComparacaoTitulo">
+
+                ${cert.tipo}
+
+            </div>
+
+            <div class="cardComparacaoLinha">
+
+                <span
+    class="cardComparacaoLabel"
+    data-traducao="numeroCertificado">
+
+    Número
+
+</span>
+
+                <span class="cardComparacaoValor">
+                    ${cert.numero}
+                </span>
+
+            </div>
+
+            <div class="cardComparacaoLinha">
+
+                <span
+    class="cardComparacaoLabel"
+    data-traducao="blMates">
+
+    BL / Mate's
+
+</span>
+
+                <span class="cardComparacaoValor">
+                    ${cert.bl}
+                </span>
+
+            </div>
+
+            <div class="cardComparacaoLinha">
+
+                <span
+    class="cardComparacaoLabel"
+    data-traducao="quantidade">
+
+    Quantidade
+
+</span>
+
+                <span class="cardComparacaoValor">
+                    ${cert.quantidade}
+                </span>
+
+            </div>
+
+            <div class="cardComparacaoLinha">
+
+               <span
+    class="cardComparacaoLabel"
+    data-traducao="paginas">
+
+    Páginas
+
+</span>
+
+                <span class="cardComparacaoValor">
+                    ${cert.paginas}
+                </span>
+
+            </div>
+
+        </div>
+
+    `;
+
+});
+
+    document.getElementById(
+        "certificadoNovoComparacao"
+    ).innerHTML =
+        htmlNovo;
+     
+        fecharModalLeitura();
+}
+
+function atualizarResumoExecutivo(){
+
+   let operacoes =
+    obterOperacoesFiltradas();
+    
+    let emitidos = 0;
+    let cancelados = 0;
+    let reemitidos = 0;
+    let eletronicos = 0;
+    let fisicos = 0;
+
+    operacoes.forEach(function(op){
+
+        emitidos++;
+
+        if(
+            op.modalidade ===
+            "eletronico"
+        ){
+
+            eletronicos++;
+
+        }else{
+
+            fisicos++;
+
+        }
+
+        op.certificados.forEach(function(cert){
+
+            if(
+                cert.status ===
+                "cancelado"
+            ){
+
+                cancelados++;
+
+            }
+
+            if(
+                cert.status ===
+                "substituido"
+            ){
+
+                reemitidos++;
+
+            }
+
+        });
+
+    });
+
+    document.getElementById(
+        "relEmitidos"
+    ).innerText = emitidos;
+
+    document.getElementById(
+        "relCancelados"
+    ).innerText = cancelados;
+
+    document.getElementById(
+        "relReemitidos"
+    ).innerText = reemitidos;
+
+    document.getElementById(
+        "relEletronicos"
+    ).innerText = eletronicos;
+
+    document.getElementById(
+        "relFisicos"
+    ).innerText = fisicos;
+
+}
+
+function atualizarGraficoProducao(){
+
+    let operacoes =
+    obterOperacoesFiltradas();
+
+    let emitidos = 0;
+    let cancelados = 0;
+    let reemitidos = 0;
+
+    operacoes.forEach(function(op){
+
+        emitidos++;
+
+        op.certificados.forEach(function(cert){
+
+            if(
+                cert.status ===
+                "cancelado"
+            ){
+
+                cancelados++;
+
+            }
+
+            if(
+                cert.status ===
+                "substituido"
+            ){
+
+                reemitidos++;
+
+            }
+
+        });
+
+    });
+
+    let maior =
+        Math.max(
+            emitidos,
+            cancelados,
+            reemitidos,
+            1
+        );
+
+    document.getElementById(
+        "graficoProducao"
+    ).innerHTML = `
+
+        <div class="graficoColunas">
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico"
+                    style="
+                        height:${
+                            (emitidos/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+                    ${emitidos}
+                </span>
+
+                <small>
+                    Emitidos
+                </small>
+
+            </div>
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico colunaCancelado"
+                    style="
+                        height:${
+                            (cancelados/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+                    ${cancelados}
+                </span>
+
+                <small>
+                    Cancelados
+                </small>
+
+            </div>
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico colunaReemitido"
+                    style="
+                        height:${
+                            (reemitidos/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+                    ${reemitidos}
+                </span>
+
+                <small>
+                    Reemitidos
+                </small>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoPaginas(){
+
+   let operacoes =
+    obterOperacoesFiltradas();
+
+    let emitidos = 0;
+    let cancelados = 0;
+    let reemitidos = 0;
+
+    operacoes.forEach(function(op){
+
+        op.certificados.forEach(function(cert){
+
+            let paginas =
+                Number(
+                    cert.paginas
+                ) || 1;
+
+            emitidos += paginas;
+
+            if(
+                cert.status ===
+                "cancelado"
+            ){
+
+                cancelados +=
+                    paginas;
+
+            }
+
+            if(
+                cert.status ===
+                "substituido"
+            ){
+
+                reemitidos +=
+                    paginas;
+
+            }
+
+        });
+
+    });
+
+    let maior = Math.max(
+
+        emitidos,
+        cancelados,
+        reemitidos,
+        1
+
+    );
+
+    document.getElementById(
+        "graficoPaginas"
+    ).innerHTML = `
+
+        <div class="graficoColunas">
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico"
+                    style="
+                        height:${
+                            (emitidos/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+                    ${emitidos}
+                </span>
+
+                <small>
+                    Emitidas
+                </small>
+
+            </div>
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico colunaCancelado"
+                    style="
+                        height:${
+                            (cancelados/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+                    ${cancelados}
+                </span>
+
+                <small>
+                    Canceladas
+                </small>
+
+            </div>
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico colunaReemitido"
+                    style="
+                        height:${
+                            (reemitidos/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+                    ${reemitidos}
+                </span>
+
+                <small>
+                    Reemitidas
+                </small>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoModalidade(){
+
+  let operacoes =
+    obterOperacoesFiltradas();
+
+
+    let eletronicos = 0;
+    let fisicos = 0;
+
+    operacoes.forEach(function(op){
+
+        let paginasOperacao = 0;
+
+        op.certificados.forEach(function(cert){
+
+            paginasOperacao +=
+                Number(
+                    cert.paginas
+                ) || 1;
+
+        });
+
+        if(
+            op.modalidade ===
+            "eletronico"
+        ){
+
+            eletronicos +=
+                paginasOperacao;
+
+        }else{
+
+            fisicos +=
+                paginasOperacao;
+
+        }
+
+    });
+
+    let maior = Math.max(
+        eletronicos,
+        fisicos,
+        1
+    );
+
+    document.getElementById(
+        "graficoModalidade"
+    ).innerHTML = `
+
+        <div class="graficoColunas">
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico"
+                    style="
+                        height:${
+                            (eletronicos/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+
+                    ${eletronicos}
+
+                </span>
+
+                <small>
+
+                    Eletrônicos
+
+                </small>
+
+            </div>
+
+            <div class="colunaWrapper">
+
+                <div
+                    class="colunaGrafico colunaFisico"
+                    style="
+                        height:${
+                            (fisicos/maior)*200
+                        }px;
+                    ">
+
+                </div>
+
+                <span>
+
+                    ${fisicos}
+
+                </span>
+
+                <small>
+
+                    Físicos
+
+                </small>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoEquipe(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let emitidosOS = {};
+    let emitidosPaginas = {};
+
+    let canceladosPaginas = {};
+    let reemitidosPaginas = {};
+
+    operacoes.forEach(function(op){
+
+        let responsavel =
+            op.responsavel ||
+            "Não Informado";
+
+        if(!emitidosOS[responsavel]){
+
+            emitidosOS[responsavel] = 0;
+
+            emitidosPaginas[responsavel] = 0;
+
+            canceladosPaginas[responsavel] = 0;
+
+            reemitidosPaginas[responsavel] = 0;
+
+        }
+
+        emitidosOS[responsavel]++;
+
+        op.certificados.forEach(function(cert){
+
+            let paginas =
+                Number(cert.paginas) || 1;
+
+            emitidosPaginas[responsavel] +=
+                paginas;
+
+            if(
+                cert.status ===
+                "cancelado"
+            ){
+
+                canceladosPaginas[responsavel] +=
+                    paginas;
+
+            }
+
+            if(
+                cert.status ===
+                "substituido"
+            ){
+
+                reemitidosPaginas[responsavel] +=
+                    paginas;
+
+            }
+
+        });
+
+    });
+
+    renderizarGraficoEquipe(
+
+        "graficoQuemMaisEmitiuOS",
+
+        emitidosOS,
+
+        "emitido",
+
+        "OS"
+
+    );
+
+    renderizarGraficoEquipe(
+
+        "graficoQuemMaisEmitiuPaginas",
+
+        emitidosPaginas,
+
+        "emitido",
+
+        "PAGINAS"
+
+    );
+
+    renderizarGraficoEquipe(
+
+        "graficoQuemMaisCancelou",
+
+        canceladosPaginas,
+
+        "cancelado",
+
+        "PAGINAS"
+
+    );
+
+    renderizarGraficoEquipe(
+
+        "graficoQuemMaisReemitiu",
+
+        reemitidosPaginas,
+
+        "reemitido",
+
+        "PAGINAS"
+
+    );
+
+}
+
+function renderizarGraficoEquipe(
+    id,
+    dados,
+    classe,
+    tipoMetrica = "OS"
+){
+
+    const container =
+        document.getElementById(id);
+
+    if(!container){
+        return;
+    }
+
+    let ranking =
+        Object.entries(dados)
+        .sort(
+            (a,b) => b[1] - a[1]
+        );
+
+    let maior =
+        ranking.length > 0
+            ? ranking[0][1]
+            : 1;
+
+    container.innerHTML = `
+
+        <div class="graficoColunasEquipe">
+
+            ${ranking.map(item => {
+
+                let nome =
+                    item[0];
+
+                let valor =
+                    item[1];
+
+                let altura =
+                    Math.max(
+                        (valor / maior) * 220,
+                        10
+                    );
+
+                return `
+
+                    <div class="colunaWrapperEquipe">
+
+                        <div
+                            class="colunaGrafico ${classe}"
+                            style="height:${altura}px">
+
+                        </div>
+
+                        <span>
+
+                            ${valor}
+
+                        </span>
+
+                        <small>
+
+                            ${nome}
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+      <div class="subTituloGrafico">
+
+    ${
+        tipoMetrica === "PAGINAS"
+            ? `${traduzir("metrica")}: ${traduzir("paginas")}`
+            : `${traduzir("metrica")}: ${traduzir("ordemServico")}`
+    }
+
+</div>
+
+    `;
+
+}
+
+function atualizarGraficoMotivosCancelamento(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let motivos = {
+
+        "Cliente pediu": 0,
+
+        "Erro de execução": 0,
+
+        "Problema na impressão": 0
+
+    };
+
+    operacoes.forEach(function(op){
+
+        op.certificados.forEach(function(cert){
+
+            if(
+                cert.status ===
+                "cancelado"
+            ){
+
+                let motivo =
+                    cert.motivo;
+
+                if(
+                    motivos[motivo] !==
+                    undefined
+                ){
+
+                    motivos[motivo]++;
+
+                }
+
+            }
+
+        });
+
+    });
+
+    let maior =
+        Math.max(
+
+            ...Object.values(
+                motivos
+            ),
+
+            1
+
+        );
+
+    document.getElementById(
+        "graficoMotivosCancelamento"
+    ).innerHTML = `
+
+        <div class="graficoColunasEquipe">
+
+            ${Object.entries(motivos).map(item => {
+
+                let motivo =
+                    item[0];
+
+                let valor =
+                    item[1];
+
+                let altura =
+                    Math.max(
+                        (valor / maior) * 220,
+                        10
+                    );
+
+                return `
+
+                    <div class="colunaWrapperEquipe">
+
+                        <div
+                            class="colunaGrafico colunaCancelado"
+                            style="height:${altura}px">
+
+                        </div>
+
+                        <span>
+
+                            ${valor}
+
+                        </span>
+
+                        <small>
+
+                            ${motivo}
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoMotivosReemissao(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let motivos = {
+
+        "Cliente pediu": 0,
+
+        "Erro de execução": 0,
+
+        "Problema na impressão": 0,
+        
+        "Cliente Solicitou emissão em outro país":0
+
+    };
+
+    operacoes.forEach(function(op){
+
+        if(!op.historico){
+            return;
+        }
+
+        op.historico.forEach(function(item){
+
+            if(
+                item.acao ===
+                "Substituído"
+            ){
+
+                let motivo =
+                    item.motivo;
+
+                if(
+                    motivos[motivo] !==
+                    undefined
+                ){
+
+                    motivos[motivo]++;
+
+                }
+
+            }
+
+        });
+
+    });
+
+    let maior =
+        Math.max(
+
+            ...Object.values(
+                motivos
+            ),
+
+            1
+
+        );
+
+    document.getElementById(
+        "graficoMotivosReemissao"
+    ).innerHTML = `
+
+        <div class="graficoColunasEquipe">
+
+            ${Object.entries(motivos).map(item => {
+
+                let motivo =
+                    item[0];
+
+                let valor =
+                    item[1];
+
+                let altura =
+                    Math.max(
+                        (valor / maior) * 220,
+                        10
+                    );
+
+                return `
+
+                    <div class="colunaWrapperEquipe">
+
+                        <div
+                            class="colunaGrafico reemitido"
+                            style="height:${altura}px">
+
+                        </div>
+
+                        <span>
+
+                            ${valor}
+
+                        </span>
+
+                        <small>
+
+                            ${motivo}
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoTopClientes(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let clientes = {};
+
+    operacoes.forEach(function(op){
+
+        let cliente =
+            op.cliente ||
+            "Não Informado";
+
+        if(!clientes[cliente]){
+
+            clientes[cliente] = 0;
+
+        }
+
+        clientes[cliente]++;
+
+    });
+
+    let ranking =
+        Object.entries(clientes)
+        .sort(
+            (a,b) => b[1] - a[1]
+        )
+        .slice(0,15);
+
+    let maior =
+        ranking.length > 0
+            ? ranking[0][1]
+            : 1;
+
+    document.getElementById(
+        "graficoTopClientes"
+    ).innerHTML = `
+
+        <div class="graficoColunasEquipe">
+
+            ${ranking.map(item => {
+
+                let cliente =
+                    item[0];
+
+                let valor =
+                    item[1];
+
+                let altura =
+                    Math.max(
+                        (valor / maior) * 220,
+                        10
+                    );
+
+                return `
+
+                    <div class="colunaWrapperEquipe">
+
+                        <div
+                            class="colunaGrafico emitido"
+                            style="height:${altura}px">
+
+                        </div>
+
+                        <span>
+
+                            ${valor}
+
+                        </span>
+
+                        <small>
+
+                            ${cliente}
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoTopClientesPaginas(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let clientes = {};
+
+    operacoes.forEach(function(op){
+
+        let cliente =
+            op.cliente ||
+            "Não Informado";
+
+        if(!clientes[cliente]){
+
+            clientes[cliente] = 0;
+
+        }
+
+        op.certificados.forEach(function(cert){
+
+            clientes[cliente] +=
+
+                Number(
+                    cert.paginas
+                ) || 1;
+
+        });
+
+    });
+
+    let ranking =
+        Object.entries(clientes)
+        .sort(
+            (a,b) => b[1] - a[1]
+        )
+        .slice(0,15);
+
+    let maior =
+        ranking.length > 0
+            ? ranking[0][1]
+            : 1;
+
+    document.getElementById(
+        "graficoTopClientesPaginas"
+    ).innerHTML = `
+
+        <div class="graficoColunasEquipe">
+
+            ${ranking.map(item => {
+
+                let cliente =
+                    item[0];
+
+                let valor =
+                    item[1];
+
+                let altura =
+                    Math.max(
+                        (valor / maior) * 220,
+                        10
+                    );
+
+                return `
+
+                    <div class="colunaWrapperEquipe">
+
+                        <div
+                            class="colunaGrafico emitido"
+                            style="height:${altura}px">
+
+                        </div>
+
+                        <span>
+
+                            ${valor}
+
+                        </span>
+
+                        <small>
+
+                            ${cliente}
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoVariacaoCliente(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let hoje = new Date();
+
+    let inicioMesAtual =
+        new Date(
+            hoje.getFullYear(),
+            hoje.getMonth(),
+            1
+        );
+
+    let inicioMesAnterior =
+        new Date(
+            hoje.getFullYear(),
+            hoje.getMonth() - 1,
+            1
+        );
+
+    let fimMesAnterior =
+        new Date(
+            hoje.getFullYear(),
+            hoje.getMonth(),
+            0
+        );
+
+    let clientes = {};
+
+    operacoes.forEach(function(op){
+
+        let cliente =
+            op.cliente ||
+            "Não Informado";
+
+        if(!clientes[cliente]){
+
+            clientes[cliente] = {
+
+                atual: 0,
+
+                anterior: 0
+
+            };
+
+        }
+
+        let dataOperacao =
+            new Date(
+                op.dataCadastro
+            );
+
+        if(
+            dataOperacao >= inicioMesAtual
+        ){
+
+            clientes[cliente].atual++;
+
+        }
+        else if(
+
+            dataOperacao >= inicioMesAnterior &&
+            dataOperacao <= fimMesAnterior
+
+        ){
+
+            clientes[cliente].anterior++;
+
+        }
+
+    });
+
+    let ranking =
+        Object.entries(clientes)
+        .sort(
+
+            (a,b) =>
+
+                b[1].atual -
+                a[1].atual
+
+        )
+        .slice(0,10);
+
+    let maior = 1;
+
+    ranking.forEach(function(item){
+
+        maior = Math.max(
+
+            maior,
+
+            item[1].atual,
+
+            item[1].anterior
+
+        );
+
+    });
+
+    document.getElementById(
+        "graficoVariacaoCliente"
+    ).innerHTML = `
+
+        <div class="graficoColunasEquipe">
+
+            ${ranking.map(item => {
+
+                let nome =
+                    item[0];
+
+                let atual =
+                    item[1].atual;
+
+                let anterior =
+                    item[1].anterior;
+
+                let alturaAtual =
+                    (atual / maior) * 220;
+
+                let alturaAnterior =
+                    (anterior / maior) * 220;
+
+                let variacao = 0;
+
+                if(anterior > 0){
+
+                    variacao =
+
+                        (
+                            (
+                                atual -
+                                anterior
+                            )
+
+                            /
+
+                            anterior
+
+                        ) * 100;
+
+                }
+
+                return `
+
+                    <div
+                        class="grupoVariacao">
+
+                        <div
+                            class="colunaGrafico anterior"
+                            style="height:${alturaAnterior}px">
+
+                        </div>
+
+                        <div
+                            class="colunaGrafico emitido"
+                            style="height:${alturaAtual}px">
+
+                        </div>
+
+                        <span>
+
+                            ${variacao.toFixed(0)}%
+
+                        </span>
+
+                        <small>
+
+                            ${nome}
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+function atualizarGraficoVariacaoResponsavel(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let hoje = new Date();
+
+    let inicioMesAtual =
+        new Date(
+            hoje.getFullYear(),
+            hoje.getMonth(),
+            1
+        );
+
+    let inicioMesAnterior =
+        new Date(
+            hoje.getFullYear(),
+            hoje.getMonth() - 1,
+            1
+        );
+
+    let fimMesAnterior =
+        new Date(
+            hoje.getFullYear(),
+            hoje.getMonth(),
+            0
+        );
+
+    let responsaveis = {};
+
+    operacoes.forEach(function(op){
+
+        let responsavel =
+            op.responsavel ||
+            "Não Informado";
+
+        if(!responsaveis[responsavel]){
+
+            responsaveis[responsavel] = {
+
+                atual: 0,
+
+                anterior: 0
+
+            };
+
+        }
+
+        let dataOperacao =
+            new Date(
+                op.dataCadastro
+            );
+
+        if(
+            dataOperacao >= inicioMesAtual
+        ){
+
+            responsaveis[
+                responsavel
+            ].atual++;
+
+        }
+        else if(
+
+            dataOperacao >= inicioMesAnterior &&
+            dataOperacao <= fimMesAnterior
+
+        ){
+
+            responsaveis[
+                responsavel
+            ].anterior++;
+
+        }
+
+    });
+
+    let ranking =
+        Object.entries(
+            responsaveis
+        )
+        .sort(
+
+            (a,b) =>
+
+                b[1].atual -
+                a[1].atual
+
+        )
+        .slice(0,10);
+
+    let maior = 1;
+
+    ranking.forEach(function(item){
+
+        maior = Math.max(
+
+            maior,
+
+            item[1].atual,
+
+            item[1].anterior
+
+        );
+
+    });
+
+    document.getElementById(
+        "graficoVariacaoResponsavel"
+    ).innerHTML = `
+
+        <div class="graficoColunasEquipe">
+
+            ${ranking.map(item => {
+
+                let nome =
+                    item[0];
+
+                let atual =
+                    item[1].atual;
+
+                let anterior =
+                    item[1].anterior;
+
+                let alturaAtual =
+                    (atual / maior) * 220;
+
+                let alturaAnterior =
+                    (anterior / maior) * 220;
+
+                let variacao = 0;
+
+                if(anterior > 0){
+
+                    variacao =
+
+                        (
+                            (
+                                atual -
+                                anterior
+                            )
+
+                            /
+
+                            anterior
+
+                        ) * 100;
+
+                }
+
+                return `
+
+                    <div
+                        class="grupoVariacao">
+
+                        <div
+                            class="colunaGrafico anterior"
+                            style="height:${alturaAnterior}px">
+
+                        </div>
+
+                        <div
+                            class="colunaGrafico emitido"
+                            style="height:${alturaAtual}px">
+
+                        </div>
+
+                        <span>
+
+                            ${variacao.toFixed(0)}%
+
+                        </span>
+
+                        <small>
+
+                            ${nome}
+
+                        </small>
+
+                    </div>
+
+                `;
+
+            }).join("")}
+
+        </div>
+
+    `;
+
+}
+
+function atualizarQualidadeOperacional(){
+
+    let operacoes =
+        obterOperacoesFiltradas();
+
+    let emitidos = 0;
+
+    let cancelados = 0;
+
+    let reemitidos = 0;
+
+    operacoes.forEach(function(op){
+
+        op.certificados.forEach(function(cert){
+
+            emitidos++;
+
+            if(
+                cert.status ===
+                "cancelado"
+            ){
+
+                cancelados++;
+
+            }
+
+            if(
+                cert.status ===
+                "substituido"
+            ){
+
+                reemitidos++;
+
+            }
+
+        });
+
+    });
+
+    let taxaCancelamento =
+
+        emitidos > 0
+
+            ? (
+                cancelados /
+                emitidos
+            ) * 100
+
+            : 0;
+
+    let taxaReemissao =
+
+        emitidos > 0
+
+            ? (
+                reemitidos /
+                emitidos
+            ) * 100
+
+            : 0;
+
+    let indiceRetrabalho =
+
+        emitidos > 0
+
+            ? (
+                (
+                    cancelados +
+                    reemitidos
+                )
+
+                /
+
+                emitidos
+
+            ) * 100
+
+            : 0;
+
+    const campoCancelamento =
+        document.getElementById(
+            "taxaCancelamento"
+        );
+
+    const campoReemissao =
+        document.getElementById(
+            "taxaReemissao"
+        );
+
+    const campoRetrabalho =
+        document.getElementById(
+            "indiceRetrabalho"
+        );
+
+    if(campoCancelamento){
+
+        campoCancelamento.innerText =
+
+            taxaCancelamento.toFixed(1) +
+            "%";
+
+    }
+
+    if(campoReemissao){
+
+        campoReemissao.innerText =
+
+            taxaReemissao.toFixed(1) +
+            "%";
+
+    }
+
+    if(campoRetrabalho){
+
+        campoRetrabalho.innerText =
+
+            indiceRetrabalho.toFixed(1) +
+            "%";
+
+    }
+
+}
+
+function exportarExcel(){
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    let emitidos = 0;
+    let cancelados = 0;
+    let reemitidos = 0;
+    let eletronicos = 0;
+    let fisicos = 0;
+
+    let equipe = {};
+    let clientes = {};
+    let motivos = {};
+    let operacoesExportacao = [];
+
+    operacoes.forEach(function(op){
+
+        emitidos++;
+
+        if(
+            op.modalidade ===
+            "eletronico"
+        ){
+
+            eletronicos++;
+
+        }else{
+
+            fisicos++;
+
+        }
+
+        let responsavel =
+            op.responsavel ||
+            "Não Informado";
+
+        let cliente =
+            op.cliente ||
+            "Não Informado";
+
+        if(!equipe[responsavel]){
+
+            equipe[responsavel] = {
+
+                os: 0,
+                paginas: 0,
+                cancelados: 0,
+                reemitidos: 0
+
+            };
+
+        }
+
+        if(!clientes[cliente]){
+
+            clientes[cliente] = {
+
+                os: 0,
+                paginas: 0
+
+            };
+
+        }
+
+        equipe[responsavel].os++;
+
+        clientes[cliente].os++;
+
+        op.certificados.forEach(function(cert){
+
+            let paginas =
+                Number(
+                    cert.paginas
+                ) || 1;
+
+            equipe[responsavel].paginas +=
+                paginas;
+
+            clientes[cliente].paginas +=
+                paginas;
+
+            if(
+                cert.status ===
+                "cancelado"
+            ){
+
+                cancelados++;
+
+                equipe[responsavel]
+                    .cancelados += paginas;
+
+                let chave =
+
+                    "Cancelamento - " +
+
+                    (cert.motivo || "-");
+
+                motivos[chave] =
+
+                    (motivos[chave] || 0) + 1;
+
+            }
+
+            if(
+                cert.status ===
+                "substituido"
+            ){
+
+                reemitidos++;
+
+                equipe[responsavel]
+                    .reemitidos += paginas;
+
+            }
+
+        });
+
+        if(op.historico){
+
+            op.historico.forEach(function(item){
+
+                if(
+                    item.acao ===
+                    "Substituído"
+                ){
+
+                    let chave =
+
+                        "Reemissão - " +
+
+                        (item.motivo || "-");
+
+                    motivos[chave] =
+
+                        (motivos[chave] || 0) + 1;
+
+                }
+
+            });
+
+        }
+
+        operacoesExportacao.push({
+
+            "O/S":
+                op.os,
+
+            "Navio":
+                op.navio,
+
+            "Cliente":
+                op.cliente,
+
+            "Responsável":
+                op.responsavel,
+
+            "Modalidade":
+                op.modalidade,
+
+            "Certificados":
+                op.certificados.length,
+
+            "Data Cadastro":
+                op.dataCadastro
+
+        });
+
+    });
+
+    const workbook =
+        XLSX.utils.book_new();
+
+    /* RESUMO */
+
+    const resumo = [
+
+        ["Indicador","Valor"],
+
+        ["Emitidos", emitidos],
+
+        ["Cancelados", cancelados],
+
+        ["Reemitidos", reemitidos],
+
+        ["Eletrônicos", eletronicos],
+
+        ["Físicos", fisicos]
+
+    ];
+
+    const wsResumo =
+        XLSX.utils.aoa_to_sheet(
+            resumo
+        );
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        wsResumo,
+        "Resumo"
+    );
+
+    /* EQUIPE */
+
+    const equipeDados = [
+
+        [
+            "Responsável",
+            "O/S",
+            "Páginas",
+            "Canceladas",
+            "Reemitidas"
+        ]
+
+    ];
+
+    Object.entries(equipe).forEach(function(item){
+
+        equipeDados.push([
+
+            item[0],
+
+            item[1].os,
+
+            item[1].paginas,
+
+            item[1].cancelados,
+
+            item[1].reemitidos
+
+        ]);
+
+    });
+
+    const wsEquipe =
+        XLSX.utils.aoa_to_sheet(
+            equipeDados
+        );
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        wsEquipe,
+        "Equipe"
+    );
+
+    /* CLIENTES */
+
+    const clienteDados = [
+
+        [
+            "Cliente",
+            "O/S",
+            "Páginas"
+        ]
+
+    ];
+
+    Object.entries(clientes).forEach(function(item){
+
+        clienteDados.push([
+
+            item[0],
+
+            item[1].os,
+
+            item[1].paginas
+
+        ]);
+
+    });
+
+    const wsClientes =
+        XLSX.utils.aoa_to_sheet(
+            clienteDados
+        );
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        wsClientes,
+        "Clientes"
+    );
+
+    /* MOTIVOS */
+
+    const motivoDados = [
+
+        [
+            "Motivo",
+            "Quantidade"
+        ]
+
+    ];
+
+    Object.entries(motivos).forEach(function(item){
+
+        motivoDados.push([
+
+            item[0],
+
+            item[1]
+
+        ]);
+
+    });
+
+    const wsMotivos =
+        XLSX.utils.aoa_to_sheet(
+            motivoDados
+        );
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        wsMotivos,
+        "Motivos"
+    );
+
+    /* OPERAÇÕES */
+
+    const wsOperacoes =
+        XLSX.utils.json_to_sheet(
+            operacoesExportacao
+        );
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        wsOperacoes,
+        "Operações"
+    );
+
+    XLSX.writeFile(
+
+        workbook,
+
+        "Relatorio_Cotecna.xlsx"
+
+    );
+
+}
+
+async function exportarPDF(){
+
+    const { jsPDF } = window.jspdf;
+
+    const pdf =
+        new jsPDF(
+            "p",
+            "mm",
+            "a4"
+        );
+
+    pdf.setFontSize(18);
+
+    pdf.text(
+        "RELATORIO EXECUTIVO COTECNA",
+        20,
+        20
+    );
+
+    pdf.setFontSize(10);
+
+    pdf.text(
+        "Gerado em: " +
+        new Date().toLocaleString(),
+        20,
+        28
+    );
+
+    let dataInicial =
+        document.getElementById(
+            "dataInicialRelatorio"
+        )?.value || "Todos";
+
+    let dataFinal =
+        document.getElementById(
+            "dataFinalRelatorio"
+        )?.value || "Todos";
+
+    let cliente =
+        document.getElementById(
+            "clienteRelatorio"
+        )?.value || "Todos";
+
+    let responsavel =
+        document.getElementById(
+            "responsavelRelatorio"
+        )?.value || "Todos";
+
+    let modalidade =
+        document.getElementById(
+            "modalidadeRelatorio"
+        )?.value || "Todos";
+
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Data Inicial: " + dataInicial,
+        20,
+        40
+    );
+
+    pdf.text(
+        "Data Final: " + dataFinal,
+        20,
+        46
+    );
+
+    pdf.text(
+        "Cliente: " + cliente,
+        20,
+        52
+    );
+
+    pdf.text(
+        "Responsavel: " + responsavel,
+        20,
+        58
+    );
+
+    pdf.text(
+        "Modalidade: " + modalidade,
+        20,
+        64
+    );
+
+    let y = 75;
+
+    const elementos = [
+
+        {
+            titulo:
+                "Resumo Executivo",
+
+            elemento:
+                document.querySelector(
+                    ".kpis"
+                )
+        },
+
+        {
+            titulo:
+                "Producao Operacional",
+
+            elemento:
+                document.getElementById(
+                    "graficoProducao"
+                )
+        },
+
+        {
+            titulo:
+                "Producao por Paginas",
+
+            elemento:
+                document.getElementById(
+                    "graficoPaginas"
+                )
+        },
+
+        {
+            titulo:
+                "Eletronicos x Fisicos",
+
+            elemento:
+                document.getElementById(
+                    "graficoModalidade"
+                )
+        },
+
+        {
+            titulo:
+                "Quem Mais Emitiu (O/S)",
+
+            elemento:
+                document.getElementById(
+                    "graficoQuemMaisEmitiuOS"
+                )
+        },
+
+        {
+            titulo:
+                "Quem Mais Emitiu (Paginas)",
+
+            elemento:
+                document.getElementById(
+                    "graficoQuemMaisEmitiuPaginas"
+                )
+        },
+
+        {
+            titulo:
+                "Quem Mais Cancelou",
+
+            elemento:
+                document.getElementById(
+                    "graficoQuemMaisCancelou"
+                )
+        },
+
+        {
+            titulo:
+                "Quem Mais Reemitiu",
+
+            elemento:
+                document.getElementById(
+                    "graficoQuemMaisReemitiu"
+                )
+        },
+
+        {
+            titulo:
+                "Cancelamentos por Motivo",
+
+            elemento:
+                document.getElementById(
+                    "graficoMotivosCancelamento"
+                )
+        },
+
+        {
+            titulo:
+                "Reemissoes por Motivo",
+
+            elemento:
+                document.getElementById(
+                    "graficoMotivosReemissao"
+                )
+        },
+
+        {
+            titulo:
+                "Top 15 Clientes",
+
+            elemento:
+                document.getElementById(
+                    "graficoTopClientes"
+                )
+        },
+
+        {
+            titulo:
+                "Top 15 Clientes por Paginas",
+
+            elemento:
+                document.getElementById(
+                    "graficoTopClientesPaginas"
+                )
+        },
+
+        {
+            titulo:
+                "Variacao por Cliente",
+
+            elemento:
+                document.getElementById(
+                    "graficoVariacaoCliente"
+                )
+        },
+
+        {
+            titulo:
+                "Variacao por Responsavel",
+
+            elemento:
+                document.getElementById(
+                    "graficoVariacaoResponsavel"
+                )
+        }
+
+    ];
+
+    for(const item of elementos){
+
+        if(!item.elemento){
+            continue;
+        }
+
+        try{
+
+            const canvas =
+                await html2canvas(
+                    item.elemento,
+                    {
+                        backgroundColor:
+                            "#ffffff",
+                        useCORS:true,
+                        scale:2
+                    }
+                );
+
+            const imgData =
+                canvas.toDataURL(
+                    "image/jpeg",
+                    1.0
+                );
+
+            const largura = 170;
+
+            const altura =
+                canvas.height *
+                largura /
+                canvas.width;
+
+            if(
+                y + altura > 270
+            ){
+
+                pdf.addPage();
+
+                y = 20;
+
+            }
+
+            pdf.setFontSize(12);
+
+            pdf.text(
+                item.titulo,
+                20,
+                y
+            );
+
+            y += 6;
+
+            pdf.addImage(
+
+                imgData,
+
+                "JPEG",
+
+                20,
+
+                y,
+
+                largura,
+
+                altura
+
+            );
+
+            y += altura + 12;
+
+        }
+        catch(erro){
+
+            console.log(
+                "Erro ao exportar bloco:",
+                item.elemento,
+                erro
+            );
+
+        }
+
+    }
+
+    pdf.save(
+        "Relatorio_Executivo_Cotecna.pdf"
+    );
+
+}
+
+function TesteCompleta(){
+
+    let clientes = [
+
+        "COFCO",
+        "CHS",
+        "CARGILL",
+        "BUNGE",
+        "ADM",
+        "BTG",
+        "ABJ Trading",
+        "Ouro Safra"
+
+    ];
+
+    let responsaveis = [
+
+        "Gabriel Carvalho",
+        "Agatha Christine",
+        "Isabela Mantovani",
+        "Paola Menna",
+        "Thaiany Gomes",
+        "Andriele Nascimento",
+        
+    ];
+
+    let navios = [
+
+        "MV PRIVACY",
+        "MV GREEN FUTURE",
+        "MV VICTORY",
+        "MV STAR",
+        "MV OCEANIC",
+        "MV PACIFIC",
+        "MV ATLANTIC",
+        "MV HORIZON",
+        "MV DISCOVERY",
+        "MV LIBERTY",
+        "MV VOYAGER",
+        "MV MERCURY",
+        "MV PHOENIX",
+        "MV THUNDER",
+        "MV ETERNITY",
+        "MV CORAL",
+        "MV ENERGY",
+        "MV UNITY",
+        "MV TRIUMPH",
+        "MV SANTOS"
+
+    ];
+
+    let tipos = [
+
+        "Weight Certificate",
+        "Quality Certificate",
+        "Analysis Certificate",
+        "Holds Inspection Certificate"
+
+    ];
+
+    let motivos = [
+
+        "Cliente pediu",
+
+        "Erro de execução",
+
+        "Problema na impressão"
+
+    ];
+
+    let operacoes = [];
+
+    for(let i = 1; i <= 100; i++){
+
+        let mes =
+            Math.floor(
+                Math.random() * 12
+            );
+
+        let dataCadastro =
+            new Date(
+                2026,
+                mes,
+                Math.floor(
+                    Math.random() * 28
+                ) + 1
+            );
+
+        let diferencaDias =
+            Math.floor(
+                Math.random() * 10
+            );
+
+        let dataEmissao =
+            new Date(
+                dataCadastro
+            );
+
+        dataEmissao.setDate(
+            dataEmissao.getDate() -
+            diferencaDias
+        );
+
+        let quantidadeCertificados =
+            Math.floor(
+                Math.random() * 5
+            ) + 2;
+
+        let certificados = [];
+
+        let historico = [];
+
+        for(
+            let c = 1;
+            c <= quantidadeCertificados;
+            c++
+        ){
+
+            let status = "ativo";
+
+            let aleatorio =
+                Math.random();
+
+            if(
+                aleatorio < 0.15
+            ){
+
+                status =
+                    "cancelado";
+
+            }
+            else if(
+                aleatorio < 0.25
+            ){
+
+                status =
+                    "substituido";
+
+            }
+
+            let certificado = {
+
+                numero:
+                    "BRCGH" +
+                    (100000 + i) +
+                    c,
+
+                tipo:
+                    tipos[
+                        Math.floor(
+                            Math.random() *
+                            tipos.length
+                        )
+                    ],
+
+                bl:
+                    "BL" +
+                    (1000 + i),
+
+                quantidade:
+                    Math.floor(
+                        Math.random() * 500
+                    ) + 1,
+
+                paginas:
+                    Math.floor(
+                        Math.random() * 8
+                    ) + 1,
+
+                status:
+                    status
+
+            };
+
+            if(
+                status ===
+                "cancelado"
+            ){
+
+                certificado.motivo =
+                    motivos[
+                        Math.floor(
+                            Math.random() *
+                            motivos.length
+                        )
+                    ];
+
+                certificado.dataCancelamento =
+                    new Date()
+                    .toISOString();
+
+                historico.push({
+
+                    data:
+                        new Date()
+                        .toLocaleString(),
+
+                    acao:
+                        "Cancelado",
+
+                    certificado:
+                        certificado.numero,
+
+                    tipo:
+                        certificado.tipo,
+
+                    motivo:
+                        certificado.motivo
+
+                });
+
+            }
+
+            if(
+                status ===
+                "substituido"
+            ){
+
+                certificado.substituidoPor =
+                    certificado.numero + "-N";
+
+                let motivoSub =
+                    motivos[
+                        Math.floor(
+                            Math.random() *
+                            motivos.length
+                        )
+                    ];
+
+                historico.push({
+
+                    dataEvento:
+                        new Date()
+                        .toISOString(),
+
+                    data:
+                        new Date()
+                        .toLocaleString(),
+
+                    acao:
+                        "Substituído",
+
+                    certificado:
+                        certificado.numero,
+
+                    tipo:
+                        certificado.tipo,
+
+                    novo:
+                        certificado.numero + "-N",
+
+                    motivo:
+                        motivoSub
+
+                });
+
+            }
+
+            certificados.push(
+                certificado
+            );
+
+        }
+
+        operacoes.push({
+
+            os:
+                "BR-CGH-" +
+                (2605000 + i),
+
+            navio:
+                navios[
+                    (i - 1) %
+                    navios.length
+                ] +
+                " " +
+                i,
+
+            cliente:
+                clientes[
+                    Math.floor(
+                        Math.random() *
+                        clientes.length
+                    )
+                ],
+
+            responsavel:
+                responsaveis[
+                    (i - 1) %
+                    responsaveis.length
+                ],
+
+            modalidade:
+
+                Math.random() > 0.4
+
+                ? "fisico"
+
+                : "eletronico",
+
+            emissaoEm:
+
+                Math.random() > 0.4
+
+                ? "Santos"
+
+                : "E-Certificate",
+
+            dataCadastro:
+                dataCadastro
+                .toISOString(),
+
+            dataEmissao:
+                dataEmissao
+                .toLocaleDateString(
+                    "pt-BR"
+                ),
+
+            certificados:
+                certificados,
+
+            historico:
+                historico
+
+        });
+
+    }
+
+    localStorage.setItem(
+
+        "operacoes",
+
+        JSON.stringify(
+            operacoes
+        )
+
+    );
+
+    atualizarDashboard();
+
+    atualizarConsulta();
+
+    alert(
+        "✅ Base com 100 operações criada."
+    );
+
+}
+
+function limparBancoCompleto(){
+
+    if(
+        !confirm(
+            "Deseja apagar toda a base de dados?"
+        )
+    ){
+        return;
+    }
+
+    localStorage.clear();
+
+    alert(
+        "✅ Base de dados removida."
+    );
+
+    location.reload();
+
+}
+
+function obterOperacoesFiltradas(){
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    const dataInicial =
+        document.getElementById(
+            "dataInicialRelatorio"
+        )?.value;
+
+    const dataFinal =
+        document.getElementById(
+            "dataFinalRelatorio"
+        )?.value;
+
+    const cliente =
+        document.getElementById(
+            "clienteRelatorio"
+        )?.value;
+
+    const responsavel =
+        document.getElementById(
+            "responsavelRelatorio"
+        )?.value;
+
+    const modalidade =
+        document.getElementById(
+            "modalidadeRelatorio"
+        )?.value;
+
+    return operacoes.filter(function(op){
+
+        let passou = true;
+
+        let dataOperacao =
+            new Date(op.dataCadastro);
+
+        if(dataInicial){
+
+            passou =
+                passou &&
+                dataOperacao >=
+                new Date(dataInicial);
+
+        }
+
+        if(dataFinal){
+
+            let fim =
+                new Date(dataFinal);
+
+            fim.setHours(
+                23,59,59,999
+            );
+
+            passou =
+                passou &&
+                dataOperacao <= fim;
+
+        }
+
+        if(
+            cliente &&
+            cliente !== "Todos"
+        ){
+
+            passou =
+                passou &&
+                op.cliente === cliente;
+
+        }
+
+        if(
+            responsavel &&
+            responsavel !== "Todos"
+        ){
+
+            passou =
+                passou &&
+                op.responsavel === responsavel;
+
+        }
+
+        if(
+            modalidade &&
+            modalidade !== "Todos"
+        ){
+
+            passou =
+                passou &&
+                op.modalidade ===
+                modalidade.toLowerCase();
+
+        }
+
+        return passou;
+
+    });
+
+}
+
+function gerarRelatorios(){
+
+    atualizarResumoExecutivo();
+
+    atualizarGraficoProducao();
+
+    atualizarGraficoPaginas();
+
+    atualizarGraficoModalidade();
+
+    atualizarGraficoEquipe();
+
+    atualizarGraficoMotivosCancelamento();
+
+    atualizarGraficoMotivosReemissao();
+
+    atualizarGraficoTopClientes();
+
+    atualizarGraficoTopClientesPaginas();
+
+    atualizarGraficoVariacaoCliente();
+
+    atualizarGraficoVariacaoResponsavel();
+
+    atualizarQualidadeOperacional();
+
+}
+
+function carregarFiltrosRelatorios(){
+
+    let operacoes = JSON.parse(
+        localStorage.getItem(
+            "operacoes"
+        )
+    ) || [];
+
+    let clientes =
+        [...new Set(
+
+            operacoes.map(
+                op => op.cliente
+            )
+
+        )];
+
+    let responsaveis =
+        [...new Set(
+
+            operacoes.map(
+                op => op.responsavel
+            )
+
+        )];
+
+    const clienteSelect =
+        document.getElementById(
+            "clienteRelatorio"
+        );
+
+    const responsavelSelect =
+        document.getElementById(
+            "responsavelRelatorio"
+        );
+
+    if(clienteSelect){
+
+        clienteSelect.innerHTML =
+            '<option>Todos</option>';
+
+        clientes
+            .filter(Boolean)
+            .sort()
+            .forEach(function(cliente){
+
+                clienteSelect.innerHTML += `
+
+                    <option>
+
+                        ${cliente}
+
+                    </option>
+
+                `;
+
+            });
+
+    }
+
+    if(responsavelSelect){
+
+        responsavelSelect.innerHTML =
+            '<option>Todos</option>';
+
+        responsaveis
+            .filter(Boolean)
+            .sort()
+            .forEach(function(responsavel){
+
+                responsavelSelect.innerHTML += `
+
+                    <option>
+
+                        ${responsavel}
+
+                    </option>
+
+                `;
+
+            });
+
+    }
+
+}
+
+function limparBaseTeste(){
+
+    localStorage.removeItem(
+        "operacoes"
+    );
+
+    atualizarDashboard();
+
+    atualizarConsulta();
+
+    alert(
+        "🧹 Base de dados limpa com sucesso."
+    );
+
+}
+
+document
+    .getElementById(
+        "idiomaSistema"
+    )
+    ?.addEventListener(
+        "change",
+        function(){
+
+            localStorage.setItem(
+
+                "idiomaSistema",
+
+                this.value
+
+            );
+
+        }
+    );
+
+   async function lerPDF(event) {
+
+    abrirModalLeitura();
+
+    const arquivo = event.target.files[0];
+
+    if (!arquivo) {
+        return;
+    }
+
+    document.getElementById("statusOCR").innerHTML =
+        "📄 Abrindo PDF...";
+
+    const arrayBuffer = await arquivo.arrayBuffer();
+
+    const pdf = await pdfjsLib.getDocument({
+        data: arrayBuffer
+    }).promise;
+
+    let textoTotal = "";
+
+    let certificadosEncontrados = [];
+
+    for (let pagina = 1; pagina <= pdf.numPages; pagina++) {
+
+        const page = await pdf.getPage(pagina);
+
+        const content = await page.getTextContent();
+
+        const textoPagina = content.items
+            .map(item => item.str)
+            .join(" ");
+
+        textoTotal += textoPagina + "\n";
+
+        let tipoCertificado = null;
+
+        let candidatos = [];
+
+        /* PDF DIGITAL */
+        if (content && content.items) {
+
+            content.items.forEach(function (item) {
+
+                let texto = item.str.trim();
+
+                if (
+                    texto.toUpperCase().includes("CERTIFICATE") &&
+                    !texto.toUpperCase().includes("THIS CERTIFICATE") &&
+                    texto.length > 5
+                ) {
+                    candidatos.push(texto);
+                }
+
+            });
+
+        }
+
+        /* PDF SCAN */
+        textoPagina
+            .split(/[\n\r]+|\.\s+/)
+            .forEach(function (texto) {
+
+                texto = texto.trim();
+
+                if (
+                    texto.toUpperCase().includes("CERTIFICATE") &&
+                    !texto.toUpperCase().includes("THIS CERTIFICATE") &&
+                    texto.length > 5
+                ) {
+                    candidatos.push(texto);
+                }
+
+            });
+
+        /* REMOVER DUPLICADOS */
+        candidatos = [...new Set(candidatos)];
+
+        /* ESCOLHER O MELHOR TÍTULO */
+        if (candidatos.length > 0) {
+
+            candidatos.sort((a, b) =>
+                b.length - a.length
+            );
+
+            tipoCertificado = candidatos[0]
+                .replace(/\s+/g, " ")
+                .trim();
+
+        }
+
+        /* NÚMERO DO CERTIFICADO */
+        let numeroCertificado =
+            textoPagina.match(/BRCGH\d+/i);
+
+        if (!numeroCertificado) {
+
+            numeroCertificado =
+                textoPagina.match(/P\s*\d{6,}/i);
+
+        }
+
+        console.log(
+            "PÁGINA:",
+            pagina
+        );
+
+        console.log(
+            "CANDIDATOS:",
+            candidatos
+        );
+
+        console.log(
+            "CERTIFICADO:",
+            tipoCertificado
+        );
+
+        console.log(
+            "NUMERO:",
+            numeroCertificado
+        );
+
+        console.log(
+    "TIPO BRUTO:",
+    JSON.stringify(
+        tipoCertificado
+    )
+);
+
+       if(
+    tipoCertificado &&
+    numeroCertificado
+){
+
+    let numeroAtual =
+        numeroCertificado[0]
+            .replace(/\s+/g,"")
+            .trim();
+
+    let tipoAtual =
+        tipoCertificado
+            .replace(/\s+/g," ")
+            .trim()
+            .toUpperCase();
+
+    console.log(
+        "NUMERO:",
+        numeroAtual,
+        "TIPO:",
+        tipoAtual
+    );
+
+    let certificadoExistente =
+        certificadosEncontrados.find(
+            cert =>
+
+                cert.numero
+                    .trim()
+
+                    ===
+
+                numeroAtual
+
+                &&
+
+                cert.tipo
+                    .replace(/\s+/g," ")
+                    .trim()
+                    .toUpperCase()
+
+                    ===
+
+                tipoAtual
+        );
+
+    if(certificadoExistente){
+
+        certificadoExistente.paginas++;
+
+    }
+    else{
+
+        certificadosEncontrados.push({
+
+            numero:
+                numeroAtual,
+
+            tipo:
+                tipoAtual,
+
+            paginas: 1,
+
+            paginaInicial:
+                pagina
+
+        });
+
+    }
+
+}
+
+    }
+
+    console.log(
+        "CERTIFICADOS ENCONTRADOS:",
+        certificadosEncontrados
+    );
+
+    console.log(
+        "TEXTO TOTAL:",
+        textoTotal
+    );
+
+    fecharModalLeitura();
+
+    document.getElementById("statusOCR").innerHTML =
+    "✅ Texto extraído com sucesso.";
+
+}
+
+function abrirModalAdicionarCertificado(){
+
+    document
+        .getElementById(
+            "modalAdicionarCertificado"
+        )
+        .classList
+        .remove("hidden");
+
+}
+
+function fecharModalAdicionarCertificado(){
+
+    document
+        .getElementById(
+            "modalAdicionarCertificado"
+        )
+        .classList
+        .add("hidden");
+
+}
+
+function adicionarNovoCertificado(){
+
+    modoAdicionarCertificado = true;
+
+    fecharModalAdicionarCertificado();
+
+    document
+        .getElementById(
+            "arquivoPDF"
+        )
+        .value = "";
+
+    document
+        .getElementById(
+            "arquivoPDF"
+        )
+        .click();
+
+}
+
+document
+    .getElementById(
+        "idiomaSistema"
+    )
+    .addEventListener(
+        "change",
+        function(){
+
+            idiomaAtual =
+                this.value;
+
+            atualizarIdioma();
+
+        }
+    );
+
+function verPDF(pdfSharePoint){
+
+    console.log("PDF RECEBIDO:", pdfSharePoint);
+
+    if(
+        !pdfSharePoint ||
+        !pdfSharePoint.path
+    ){
+        alert("PDF não encontrado.");
+        return;
+    }
+
+    const url =
+        "https://cotecnasa.sharepoint.com/sites/Country_Brazil_Agriculture" +
+        pdfSharePoint.path;
+
+    console.log("URL:", url);
+
+    window.open(
+        encodeURI(url),
+        "_blank"
+    );
+
+}
+
+function baixarPDF(pdfSharePoint){
+
+    if(
+        !pdfSharePoint ||
+        !pdfSharePoint.path
+    ){
+        alert("PDF não encontrado.");
+        return;
+    }
+
+    const url =
+        "https://cotecnasa.sharepoint.com/sites/Country_Brazil_Agriculture" +
+        pdfSharePoint.path;
+
+    window.open(
+        encodeURI(url),
+        "_blank"
+    );
+
+}
+
+function obterUrlPDF(op){
+
+    if(
+        !op ||
+        !op.pdfSharePoint ||
+        !op.pdfSharePoint.path
+    ){
+        return null;
+    }
+
+    return (
+        SHAREPOINT_BASE_URL +
+        op.pdfSharePoint.path
+    ).replaceAll(" ", "%20");
+
+}
+
+    atualizarIdioma();
+
